@@ -8,21 +8,10 @@
 const CART_STORAGE_KEY = 'waqar_cart';
 
 // ---------- Codes promo ----------
+// Les codes eux-mêmes sont dans js/promo-codes.js (chargé avant ce fichier),
+// parce que le serveur en a besoin aussi pour recalculer le montant débité.
 // Remise sur le PRIX DES ARTICLES uniquement — jamais sur le supplément de
 // livraison (prixLivraison), qui reste dû en entier même avec un code appliqué.
-// `banner` (facultatif) : texte du bandeau défilant en haut de l'accueil
-// (js/promo-bar.js). Présent = le bandeau s'affiche, absent = pas de bandeau.
-const CART_PROMO_CODES = {
-    // (aucun code actif actuellement)
-    // AKHI10: { discount: 0.10, label: '-10% sur les articles',
-    //           banner: '10% offerts avec le code AKHI10' }
-};
-
-// Codes ayant existé mais désormais expirés. Ils restent listés ici pour afficher
-// un message explicite ("ce code n'est plus disponible") au lieu de "Code invalide" :
-// les clients qui ont vu passer le code comprennent qu'il a expiré, pas qu'ils se
-// sont trompés en le tapant.
-const CART_PROMO_CODES_EXPIRES = ['AKHI10'];
 
 // Affiche du Service demi-mesure (ouverte par le ⓘ du panier et le bandeau de l'accueil)
 const DEMI_MESURE_AFFICHE = 'images/demi-mesure/service-demi-mesure.jpg';
@@ -33,13 +22,28 @@ function cartFormatEuro(n) {
     return n.toFixed(2).replace('.', ',') + ' €';
 }
 
+// Les ids des familles présentes dans le panier — ce qu'il faut pour trancher
+// une offre combinée (ex: JUBSA10, jubba + sarouel).
+function cartFamilyIds() {
+    return cartGet().map(item => item.familyId);
+}
+
+// Code à transmettre avec la commande : seulement s'il est encore valide ET
+// réellement honoré par le panier, pour que l'email ne mentionne jamais une
+// remise qui n'a pas été déduite du total.
+function cartPromoCodePourCommande() {
+    return (promoCodeValide(cartAppliedPromo) && promoConditionRemplie(cartAppliedPromo, cartFamilyIds()))
+        ? cartAppliedPromo
+        : '';
+}
+
 // Prix unitaire final d'un article : base (remisée si code promo actif),
 // + supplément livraison plein tarif si mode Livraison choisi et promo "2+
 // sarouels" non honorée. C'est la seule fonction qui calcule un prix facturé,
 // utilisée par cartRenderBody (estimation) et les 2 flux de soumission.
 function cartCalcUnitPrice(family, modeReception, livraisonOfferte) {
     const base = cartFormatPrice(family.prix);
-    const promoRate = (cartAppliedPromo && CART_PROMO_CODES[cartAppliedPromo]) ? CART_PROMO_CODES[cartAppliedPromo].discount : 0;
+    const promoRate = promoTauxArticle(cartAppliedPromo, family.id, cartFamilyIds());
     const baseApresPromo = base * (1 - promoRate);
     if (modeReception === 'Livraison' && family.prixLivraison && !livraisonOfferte) {
         const delta = cartFormatPrice(family.prixLivraison) - base;
@@ -54,12 +58,26 @@ function cartApplyPromo() {
     if (!input) return;
     const code = (input.value || '').trim().toUpperCase();
     if (!code) return;
-    if (CART_PROMO_CODES[code]) {
+
+    const promo = promoCodeValide(code);
+
+    if (promo && !promoConditionRemplie(code, cartFamilyIds())) {
+        // Le code existe mais le panier ne remplit pas sa condition (offre
+        // combinée) : on le dit, au lieu de laisser croire à une faute de frappe.
+        if (errorEl) {
+            errorEl.textContent = promo.offre.condition;
+            errorEl.style.display = '';
+        }
+        return;
+    }
+
+    if (promo) {
         cartAppliedPromo = code;
         if (typeof trackEvent === 'function') trackEvent('Code promo appliqué', { code });
         cartRenderBody();
     } else if (errorEl) {
-        errorEl.textContent = CART_PROMO_CODES_EXPIRES.includes(code)
+        // Code inconnu, ou connu mais dont la date de validité est passée.
+        errorEl.textContent = (CART_PROMO_CODES[code] || CART_PROMO_CODES_EXPIRES.includes(code))
             ? "Ce code n'est plus disponible."
             : 'Code invalide.';
         errorEl.style.display = '';
@@ -252,8 +270,17 @@ function cartRenderBody() {
         ? `<p class="cart-offer-note">✦ Livraison offerte dès 2 sarouels — confirmé par email.</p>`
         : '';
 
-    const promoHtml = cartAppliedPromo && CART_PROMO_CODES[cartAppliedPromo] ? `
-        <p class="cart-promo-applied">✓ Code <strong>${cartAppliedPromo}</strong> appliqué — ${CART_PROMO_CODES[cartAppliedPromo].label} <button type="button" class="cart-promo-remove" onclick="cartRemovePromo()">Retirer</button></p>
+    // Le panier a pu changer depuis que le code a été saisi (article retiré) :
+    // si la condition de l'offre n'est plus remplie, on le dit au lieu
+    // d'afficher une remise qui n'est plus comptée dans le total.
+    const promoActif = promoCodeValide(cartAppliedPromo);
+    const promoHonore = promoActif && promoConditionRemplie(cartAppliedPromo, cartFamilyIds());
+
+    const promoHtml = promoActif ? `
+        <p class="cart-promo-applied">${promoHonore
+            ? `✓ Code <strong>${cartAppliedPromo}</strong> appliqué — ${promoActif.label}`
+            : `Code <strong>${cartAppliedPromo}</strong> non appliqué — ${promoActif.offre.condition}`
+        } <button type="button" class="cart-promo-remove" onclick="cartRemovePromo()">Retirer</button></p>
     ` : `
         <div class="cart-promo-form">
             <input type="text" id="cart-promo-input" class="form-control" placeholder="Code promo">
@@ -673,7 +700,7 @@ async function cartRenderPaypalButton() {
                 const response = await fetch('/api/paypal-create-order', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ items: cartRawItemsForServer(), modeReception })
+                    body: JSON.stringify({ items: cartRawItemsForServer(), modeReception, promoCode: cartPromoCodePourCommande() })
                 });
                 const data = await response.json();
                 if (!data.id) throw new Error(data.error || 'Erreur PayPal');
@@ -690,6 +717,7 @@ async function cartRenderPaypalButton() {
                         orderID: data.orderID,
                         items: cartRawItemsForServer(),
                         modeReception: payload.modeReception,
+                        promoCode: cartPromoCodePourCommande(),
                         nom: payload.nom,
                         email: payload.email,
                         tel: payload.tel,
@@ -796,7 +824,7 @@ async function cartSubmitOrder(e) {
         poidsKg: poidsKgEl ? poidsKgEl.value : '',
         demiMesure: cartDemiMesure(),
         modeReception,
-        promoCode: cartAppliedPromo || ''
+        promoCode: cartPromoCodePourCommande()
     };
 
     try {
@@ -921,7 +949,7 @@ async function cartSubmitPaypalMe() {
         poidsKg: poidsKgEl ? poidsKgEl.value : '',
         demiMesure: cartDemiMesure(),
         modeReception,
-        promoCode: cartAppliedPromo || '',
+        promoCode: cartPromoCodePourCommande(),
         paiement: { status: 'pending', methode: 'PayPal.Me', montant: montantStr }
     };
 

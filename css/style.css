@@ -27,6 +27,9 @@ body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--b
     display: flex;
     width: max-content;
     animation: promo-scroll 38s linear infinite;
+    /* Le défilement reste sur sa propre couche, repeinte d'avance : sans ça, le
+       texte qui arrive par la droite apparaît une fraction de seconde trop tard. */
+    will-change: transform;
 }
 .promo-bar-track span {
     padding: 0 2.2rem;
@@ -41,7 +44,9 @@ body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--b
     from { transform: translateX(0); }
     to   { transform: translateX(-50%); }
 }
-.promo-bar:hover .promo-bar-track { animation-play-state: paused; }
+/* Pas de pause au survol : mettre l'animation en pause fait perdre au navigateur
+   le rendu de la partie hors écran, et le texte réapparaît par saccade à la
+   reprise. Le texte repasse en boucle, il n'y a rien à retenir à l'arrêt. */
 
 body.has-promo nav { top: var(--promo-bar-h); }
 /* Sinon le héros dépasse d'un cran et la page scrolle pour rien. */

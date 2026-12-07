@@ -1,21 +1,17 @@
 // ============================================================
 // Bandeau promo défilant, en haut de page.
-// Nécessite js/cart.js chargé avant (il lit CART_PROMO_CODES).
+// Nécessite js/promo-codes.js chargé avant.
 //
-// Le bandeau s'affiche tout seul dès qu'un code actif porte un texte `banner` ;
-// il disparaît quand le code est retiré. Rien d'autre à toucher : pas de HTML
-// à éditer, pas de date à surveiller.
-//
-//   const CART_PROMO_CODES = {
-//       AKHI10: { discount: 0.10, label: '-10% sur les articles',
-//                 banner: '10% offerts avec le code AKHI10' }
-//   };
+// Le bandeau s'affiche tout seul dès qu'un code en cours de validité porte un
+// texte `banner` ; il disparaît quand le code est retiré ou quand sa date
+// `expires` est passée. Rien d'autre à toucher : pas de HTML à éditer, pas de
+// date à surveiller.
 // ============================================================
 (function () {
-    if (typeof CART_PROMO_CODES === 'undefined') return;
+    if (typeof promoBandeauActif !== 'function') return;
 
-    const actif = Object.values(CART_PROMO_CODES).find(p => p && p.banner);
-    if (!actif) return;
+    const texte = promoBandeauActif();
+    if (!texte) return;
 
     const bar = document.createElement('div');
     bar.className = 'promo-bar';
@@ -29,7 +25,7 @@
     // laisser de trou pendant l'animation.
     for (let i = 0; i < 8; i++) {
         const span = document.createElement('span');
-        span.textContent = actif.banner;
+        span.textContent = texte;
         // Seule la 1re copie est lue à voix haute : les 7 autres sont décoratives.
         if (i > 0) span.setAttribute('aria-hidden', 'true');
         track.appendChild(span);
