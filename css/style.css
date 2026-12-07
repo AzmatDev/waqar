@@ -48,9 +48,16 @@ body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--b
    le rendu de la partie hors écran, et le texte réapparaît par saccade à la
    reprise. Le texte repasse en boucle, il n'y a rien à retenir à l'arrêt. */
 
+/* La nav descend de la hauteur du bandeau, et le contenu de la page suit —
+   une seule règle pour toutes les pages, quel que soit leur haut. */
 body.has-promo nav { top: var(--promo-bar-h); }
-/* Sinon le héros dépasse d'un cran et la page scrolle pour rien. */
-body.has-promo .hero { min-height: calc(100vh - var(--promo-bar-h)); }
+body.has-promo { padding-top: var(--promo-bar-h); }
+/* Les blocs calés sur 100vh perdent la même hauteur : sinon la page scrolle
+   d'un cran pour rien. */
+body.has-promo .hero,
+body.has-promo #collection,
+body.has-promo .product-page,
+body.has-promo .collection-page { min-height: calc(100vh - var(--promo-bar-h)); }
 
 @media (prefers-reduced-motion: reduce) {
     .promo-bar-track { animation: none; width: 100%; justify-content: center; }
