@@ -94,8 +94,10 @@ const productFamilies = [
             'Court': 'Au-dessus du genou'
         },
         // Visuel comparant les 3 longueurs (lien "Guide des longueurs").
-        // Un .mp4 est accepté ici : la visionneuse affiche alors une vidéo.
-        longueurGuideImage: 'images/demi-mesure/guide-longueurs-jubba.jpg',
+        // Vidéo ici : la visionneuse la joue en boucle, l'image sert d'aperçu
+        // le temps du chargement.
+        longueurGuide: 'images/collection-waqar/video_longueur.mp4',
+        longueurGuidePoster: 'images/demi-mesure/guide-longueurs-jubba.jpg',
         colors: [
             { id: 'noire', label: 'Noir', hex: '#1A1A1A', descCouleur: "Un noir net et structuré, discret en toute circonstance.", images: ['images/collection-waqar/jubba_noir_1.jpeg', 'images/collection-waqar/jubba_noir_2.jpeg', 'images/collection-waqar/jubba_noir_3.jpeg', 'images/collection-waqar/jubba_noir_4.jpeg', 'images/collection-waqar/jubba_noir_5.jpeg'] },
             { id: 'blanc-casse', label: 'Blanc cassé', hex: '#EDE7DA', descCouleur: "Une teinte douce et lumineuse — la clarté et le soin d'une tenue du vendredi.", images: ['images/collection-waqar/jubba_bc_1.jpeg', 'images/collection-waqar/jubba_bc_2.jpeg', 'images/collection-waqar/jubba_bc_3.jpeg', 'images/collection-waqar/jubba_bc_4.jpeg'] },

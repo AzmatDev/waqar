@@ -989,7 +989,7 @@ document.addEventListener('click', (e) => {
 // Affiche une image en grand au centre de l'écran (ex. affiche du service
 // demi-mesure). Ici car cart.js est chargé sur toutes les pages.
 // Fermeture : ✕, clic à côté de l'image, ou touche Échap.
-function lightboxOpen(src, alt) {
+function lightboxOpen(src, alt, poster) {
     let box = document.getElementById('lightbox');
     if (!box) {
         box = document.createElement('div');
@@ -1010,7 +1010,11 @@ function lightboxOpen(src, alt) {
     const isVideo = /\.(mp4|webm)(\?|$)/i.test(src);
     if (video) {
         video.style.display = isVideo ? '' : 'none';
-        if (isVideo) { video.src = src; video.play().catch(() => {}); } else { video.pause(); video.removeAttribute('src'); }
+        if (isVideo) {
+            if (poster) video.poster = poster; else video.removeAttribute('poster');
+            video.src = src;
+            video.play().catch(() => {});
+        } else { video.pause(); video.removeAttribute('src'); }
     }
     img.style.display = isVideo ? 'none' : '';
     if (!isVideo) { img.src = src; img.alt = alt || ''; }

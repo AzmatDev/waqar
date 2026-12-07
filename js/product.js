@@ -195,7 +195,7 @@ if (family.longueurs) {
         }).join('');
     }
     const guideLink = document.getElementById('longueur-guide-link');
-    if (family.longueurGuideImage && guideLink) guideLink.style.display = '';
+    if (family.longueurGuide && guideLink) guideLink.style.display = '';
 }
 function selectLongueur(btn) {
     document.querySelectorAll('#longueurs-container .taille-btn').forEach(b => b.classList.remove('selected'));
@@ -205,8 +205,8 @@ function selectLongueur(btn) {
 
 // Visuel comparant les 3 longueurs — image, ou vidéo si le fichier est un .mp4
 function openLongueurGuide() {
-    if (!family.longueurGuideImage) return;
-    lightboxOpen(family.longueurGuideImage, `${family.name} — les trois longueurs au choix`);
+    if (!family.longueurGuide) return;
+    lightboxOpen(family.longueurGuide, `${family.name} — les trois longueurs au choix`, family.longueurGuidePoster);
 }
 
 let tailleChoisie = '';
