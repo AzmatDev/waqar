@@ -11,7 +11,7 @@ function parsePrice(str) {
     return parseFloat(String(str).replace(',', '.').replace(/[^\d.]/g, '')) || 0;
 }
 
-// items attendus : [{ familyId, colorId, taille, quantity, ajustementSunnah }]
+// items attendus : [{ familyId, colorId, taille, longueur, quantity, ajustementSunnah }]
 // Reproduit exactement la logique de js/cart.js (cartSubmitOrder), y compris
 // l'offre "livraison offerte dès 2" (ex: Sarouel Mizân).
 function computeOrderTotal(items, modeReception) {
@@ -22,7 +22,10 @@ function computeOrderTotal(items, modeReception) {
         const color = family.colors.find(c => c.id === item.colorId) || family.colors[0];
         const quantity = Math.max(1, parseInt(item.quantity, 10) || 1);
         if (family.offre) offerQty += quantity;
-        return { family, color, quantity, taille: item.taille, ajustementSunnah: !!item.ajustementSunnah };
+        // La longueur arrive du navigateur : on ne garde que celles que le produit
+        // propose réellement, pour ne pas recopier n'importe quoi dans l'email.
+        const longueur = (family.longueurs || []).includes(item.longueur) ? item.longueur : '';
+        return { family, color, quantity, taille: item.taille, longueur, ajustementSunnah: !!item.ajustementSunnah };
     });
 
     let total = 0;
@@ -36,6 +39,7 @@ function computeOrderTotal(items, modeReception) {
             nom: `${r.family.name}${r.family.cat === 'enfant' ? ' Enfant' : ''}`,
             couleur: r.color.label,
             taille: r.taille,
+            longueur: r.longueur,
             quantite: r.quantity,
             ajustementSunnah: r.ajustementSunnah,
             service: r.ajustementSunnah ? nomServiceAjustement(r.family) : '',

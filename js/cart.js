@@ -83,25 +83,25 @@ function cartSave(items) {
 }
 
 function cartLineKey(item) {
-    return [item.familyId, item.colorId, item.taille].join('|');
+    return [item.familyId, item.colorId, item.taille, item.longueur || ''].join('|');
 }
 
 // L'Ajustement Sunnah n'est plus choisi par article sur la fiche produit :
 // c'est une case globale à l'étape "Livraison" du panier (voir cartShowLivraison),
 // appliquée à tous les articles concernés au moment de la commande.
-function cartAddItem(familyId, colorId, taille) {
+function cartAddItem(familyId, colorId, taille, longueur) {
     const items = cartGet();
-    const key = cartLineKey({ familyId, colorId, taille });
+    const key = cartLineKey({ familyId, colorId, taille, longueur });
     const existing = items.find(i => cartLineKey(i) === key);
     if (existing) {
         existing.quantity += 1;
     } else {
-        items.push({ familyId, colorId, taille, quantity: 1 });
+        items.push({ familyId, colorId, taille, longueur: longueur || '', quantity: 1 });
     }
     cartSave(items);
 
     if (typeof trackEvent === 'function') {
-        trackEvent('Ajout panier', { produit: familyId, couleur: colorId, taille });
+        trackEvent('Ajout panier', { produit: familyId, couleur: colorId, taille, longueur: longueur || '' });
     }
 
     // Sur mobile, le panneau prend tout l'écran — on n'ouvre pas automatiquement
@@ -232,7 +232,7 @@ function cartRenderBody() {
             </div>
             <div class="cart-item-info">
                 <p class="cart-item-name">${family.name}${catLabel}</p>
-                <p class="cart-item-meta">${color.label} · Taille ${item.taille}</p>
+                <p class="cart-item-meta">${color.label} · Taille ${item.taille}${item.longueur ? ' · ' + item.longueur : ''}</p>
                 <p class="cart-item-price">${cartFormatEuro(unitPrice)}</p>
                 <div class="cart-item-qty">
                     <button type="button" onclick="cartChangeQuantity(${index}, -1)" aria-label="Diminuer">−</button>
@@ -636,6 +636,7 @@ function cartRawItemsForServer() {
             familyId: item.familyId,
             colorId: item.colorId,
             taille: item.taille,
+            longueur: item.longueur || '',
             quantity: item.quantity,
             ajustementSunnah: resolved ? cartAjustementSunnahPourFamille(resolved.family) : false
         };
@@ -776,6 +777,7 @@ async function cartSubmitOrder(e) {
             nom: `${family.name}${family.cat === 'enfant' ? ' Enfant' : ''}`,
             couleur: color.label,
             taille: item.taille,
+            longueur: item.longueur || '',
             quantite: item.quantity,
             ajustementSunnah: cartAjustementSunnahPourFamille(family),
             service: cartAjustementSunnahPourFamille(family) ? nomServiceAjustement(family) : '',
@@ -809,7 +811,7 @@ async function cartSubmitOrder(e) {
             cartAppliedPromo = null;
             cartUpdateBadge();
 
-            const waLines = items.map(i => `- ${i.nom} (${i.couleur}, taille ${i.taille}) x${i.quantite} — ${i.prixUnitaire}`).join('\n');
+            const waLines = items.map(i => `- ${i.nom} (${i.couleur}, taille ${i.taille}${i.longueur ? ', ' + i.longueur : ''}) x${i.quantite} — ${i.prixUnitaire}`).join('\n');
             const waMessage = `Bonjour, je viens de passer une commande sur le site WAQĀR :\n${waLines}\n\nNom : ${payload.nom}\nMerci de me recontacter pour finaliser ma commande.`;
             const waLink = `https://wa.me/33743773555?text=${encodeURIComponent(waMessage)}`;
 
@@ -898,6 +900,7 @@ async function cartSubmitPaypalMe() {
             nom: `${family.name}${family.cat === 'enfant' ? ' Enfant' : ''}`,
             couleur: color.label,
             taille: item.taille,
+            longueur: item.longueur || '',
             quantite: item.quantity,
             ajustementSunnah: cartAjustementSunnahPourFamille(family),
             service: cartAjustementSunnahPourFamille(family) ? nomServiceAjustement(family) : '',
@@ -996,13 +999,21 @@ function lightboxOpen(src, alt) {
         box.setAttribute('aria-modal', 'true');
         box.innerHTML = `
             <button type="button" class="lightbox-close" aria-label="Fermer">✕</button>
-            <img class="lightbox-img" alt="">`;
-        box.addEventListener('click', (e) => { if (e.target !== box.querySelector('.lightbox-img')) lightboxClose(); });
+            <img class="lightbox-img" alt="">
+            <video class="lightbox-img lightbox-video" muted loop playsinline controls style="display:none;"></video>`;
+        box.addEventListener('click', (e) => { if (!e.target.classList.contains('lightbox-img')) lightboxClose(); });
         document.body.appendChild(box);
     }
-    const img = box.querySelector('.lightbox-img');
-    img.src = src;
-    img.alt = alt || '';
+    const img = box.querySelector('.lightbox-img:not(.lightbox-video)');
+    const video = box.querySelector('.lightbox-video');
+    // Un guide peut être une vidéo (ex. les longueurs de la Jubba, filmées)
+    const isVideo = /\.(mp4|webm)(\?|$)/i.test(src);
+    if (video) {
+        video.style.display = isVideo ? '' : 'none';
+        if (isVideo) { video.src = src; video.play().catch(() => {}); } else { video.pause(); video.removeAttribute('src'); }
+    }
+    img.style.display = isVideo ? 'none' : '';
+    if (!isVideo) { img.src = src; img.alt = alt || ''; }
     box.classList.add('open');
     document.body.style.overflow = 'hidden';
     box.querySelector('.lightbox-close').focus();
@@ -1011,6 +1022,8 @@ function lightboxOpen(src, alt) {
 function lightboxClose() {
     const box = document.getElementById('lightbox');
     if (!box || !box.classList.contains('open')) return;
+    const video = box.querySelector('.lightbox-video');
+    if (video) video.pause();
     box.classList.remove('open');
     // Le panier ouvert en dessous garde la page bloquée
     const drawer = document.getElementById('cart-drawer');

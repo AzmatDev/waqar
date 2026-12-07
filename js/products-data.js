@@ -79,13 +79,30 @@ const productFamilies = [
         prixNote: 'Remise en main propre',
         prixLivraison: '73,90 €',
         prixLivraisonNote: 'Livraison incluse',
-        // Composition réelle confirmée : ~95% coton / 5% lycra (le "50/50" d'origine était une erreur de saisie).
-        matiere: 'Coton Stretch Premium',
-        desc: "La Jubba adulte est taillée dans un tissu souple et léger, pensé pour être porté au quotidien comme pour la prière du vendredi. Sa coupe ample respecte scrupuleusement les critères de la Sunnah.",
+        matiere: '95% coton · 5% élasthanne',
+        desc: "Une coupe ouverte, un tombé net et fluide. Le tissu suit le mouvement sans rigidité, pour une tenue qui allie aisance, dignité et discrétion. Portée seule sur un qamis ou par-dessus une chemise, du quotidien à la prière du vendredi.",
         tailles: ['S', 'M', 'L', 'XL'],
+        // La note par défaut ("Longueur aux chevilles") vaut pour les sarouels/qamis :
+        // la Jubba est une pièce ouverte dont la longueur est au choix du client.
+        sunnahNote: '✦ Coupe ample et couvrante · Sans logo ostentatoire · Conforme à la Sunnah du Prophète ﷺ',
+        // Longueur au choix (même prix) : le client la sélectionne comme une taille.
+        // `longueursNote` donne le repère écrit sur le bouton, sous le nom.
+        longueurs: ['Long', 'Mi-long', 'Court'],
+        longueursNote: {
+            'Long': 'En dessous du genou',
+            'Mi-long': 'Au niveau du genou',
+            'Court': 'Au-dessus du genou'
+        },
+        // Visuel comparant les 3 longueurs (lien "Guide des longueurs").
+        // Un .mp4 est accepté ici : la visionneuse affiche alors une vidéo.
+        longueurGuideImage: 'images/demi-mesure/guide-longueurs-jubba.jpg',
         colors: [
-            { id: 'noire', label: 'Noir', hex: '#1A1A1A', images: ['images/collection-waqar/jubba_noir_1.jpeg', 'images/collection-waqar/jubba_noir_2.jpeg'] },
-            { id: 'blanche', label: 'Blanc', hex: '#F0EDE8', images: ['images/collection-waqar/jubba_blanc_1.jpeg', 'images/collection-waqar/jubba_blanc_2.jpeg'] }
+            { id: 'noire', label: 'Noir', hex: '#1A1A1A', descCouleur: "Un noir net et structuré, discret en toute circonstance.", images: ['images/collection-waqar/jubba_noir_1.jpeg', 'images/collection-waqar/jubba_noir_2.jpeg', 'images/collection-waqar/jubba_noir_3.jpeg', 'images/collection-waqar/jubba_noir_4.jpeg', 'images/collection-waqar/jubba_noir_5.jpeg'] },
+            { id: 'blanc-casse', label: 'Blanc cassé', hex: '#EDE7DA', descCouleur: "Une teinte douce et lumineuse — la clarté et le soin d'une tenue du vendredi.", images: ['images/collection-waqar/jubba_bc_1.jpeg', 'images/collection-waqar/jubba_bc_2.jpeg', 'images/collection-waqar/jubba_bc_3.jpeg', 'images/collection-waqar/jubba_bc_4.jpeg'] },
+            { id: 'marron-cafe', label: 'Marron café', hex: '#4A3328', descCouleur: "Une teinte profonde, sobre et chaleureuse.", images: ['images/collection-waqar/jubba_marron_1.jpeg', 'images/collection-waqar/jubba_marron_2.jpeg', 'images/collection-waqar/jubba_marron_3.jpeg', 'images/collection-waqar/jubba_marron_4.jpeg'] },
+            { id: 'gris', label: 'Gris', hex: '#8E8E8E', descCouleur: "Une teinte nuancée, facile à associer au quotidien.", images: ['images/collection-waqar/jubba_gris_1.jpeg', 'images/collection-waqar/jubba_gris_2.jpeg', 'images/collection-waqar/jubba_gris_3.jpeg', 'images/collection-waqar/jubba_gris_4.jpeg'] },
+            { id: 'bleu-marine', label: 'Bleu marine', hex: '#1E2639', descCouleur: "Un bleu profond, élégant et discret.", images: ['images/collection-waqar/jubba_bleu_1.jpeg', 'images/collection-waqar/jubba_bleu_2.jpeg', 'images/collection-waqar/jubba_bleu_3.jpeg', 'images/collection-waqar/jubba_bleu_4.jpeg'] },
+            { id: 'blanche', label: 'Blanc', hex: '#F0EDE8', descCouleur: "Un blanc franc et lumineux, pour les jours où la tenue se fait plus solennelle.", images: ['images/collection-waqar/jubba_blanc_1.jpeg', 'images/collection-waqar/jubba_blanc_2.jpeg'] }
         ]
     },
     {

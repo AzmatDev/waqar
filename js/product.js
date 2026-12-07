@@ -69,9 +69,19 @@ function renderColorSwatches() {
             history.replaceState(null, '', `product.html?id=${family.id}&color=${c.id}`);
             renderColorSwatches();
             renderGallery();
+            renderColorDesc();
         });
         colorisDiv.appendChild(btn);
     });
+}
+
+// Phrase propre au coloris affiché (ex. Jubba) — s'ajoute sous la description
+// commune et change à chaque changement de couleur. Absente = rien n'est affiché.
+function renderColorDesc() {
+    const el = document.getElementById('product-desc-color');
+    if (!el) return;
+    el.textContent = currentColor.descCouleur || '';
+    el.hidden = !currentColor.descCouleur;
 }
 
 // Image principale + miniatures (carousel)
@@ -162,11 +172,47 @@ function goToImage(index) {
 
 renderColorSwatches();
 renderGallery();
+renderColorDesc();
 
 // Taille
+// Longueur au choix (Jubba) — même mécanique que les tailles, sans incidence
+// sur le prix. Le bloc reste masqué pour les produits sans `longueurs`.
+// Le repère ("Au niveau du genou") est écrit sur le bouton lui-même : seul
+// "Long / Mi-long / Court" ne dit pas où tombe le vêtement.
+let longueurChoisie = '';
+if (family.longueurs) {
+    const block = document.getElementById('longueur-block');
+    const container = document.getElementById('longueurs-container');
+    if (block && container) {
+        block.hidden = false;
+        container.innerHTML = family.longueurs.map(l => {
+            const note = (family.longueursNote && family.longueursNote[l]) || '';
+            return `
+            <button class="taille-btn longueur-btn" data-longueur="${l}" onclick="selectLongueur(this)">
+                <span class="longueur-btn-main">${l}</span>
+                ${note ? `<span class="longueur-btn-sub">${note}</span>` : ''}
+            </button>`;
+        }).join('');
+    }
+    const guideLink = document.getElementById('longueur-guide-link');
+    if (family.longueurGuideImage && guideLink) guideLink.style.display = '';
+}
+function selectLongueur(btn) {
+    document.querySelectorAll('#longueurs-container .taille-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    longueurChoisie = btn.dataset.longueur;
+}
+
+// Visuel comparant les 3 longueurs — image, ou vidéo si le fichier est un .mp4
+function openLongueurGuide() {
+    if (!family.longueurGuideImage) return;
+    lightboxOpen(family.longueurGuideImage, `${family.name} — les trois longueurs au choix`);
+}
+
 let tailleChoisie = '';
 function selectTaille(btn) {
-    document.querySelectorAll('.taille-btn').forEach(b => b.classList.remove('selected'));
+    // Scopé au conteneur : les boutons de longueur partagent la classe .taille-btn
+    document.querySelectorAll('#tailles-container .taille-btn').forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
     tailleChoisie = btn.textContent;
 
@@ -185,7 +231,11 @@ function addCurrentToCart() {
         alert('Veuillez choisir une taille.');
         return;
     }
-    cartAddItem(family.id, currentColor.id, tailleChoisie);
+    if (family.longueurs && !longueurChoisie) {
+        alert('Veuillez choisir une longueur.');
+        return;
+    }
+    cartAddItem(family.id, currentColor.id, tailleChoisie, longueurChoisie);
 }
 
 // Gabarit du mannequin (ex. sarouels) — la taille portée s'ajoute dès qu'elle est renseignée

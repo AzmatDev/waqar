@@ -86,6 +86,15 @@
             <button class="taille-btn" onclick="selectTaille(this)">XL</button>
         </div>
         <p class="product-taille-info" id="product-taille-info" hidden></p>
+
+        <div id="longueur-block" hidden>
+            <div class="taille-label-row">
+                <span class="product-taille-label" style="margin-bottom:0;">Choisir une longueur</span>
+                <button type="button" class="size-guide-link" id="longueur-guide-link" onclick="openLongueurGuide()" style="display:none;">Guide des longueurs</button>
+            </div>
+            <div class="product-tailles product-longueurs" id="longueurs-container"></div>
+        </div>
+
         <p class="product-mannequin" id="product-mannequin" hidden></p>
         <button type="button" class="product-service-link" id="product-service-link" hidden
                 onclick="lightboxOpen(DEMI_MESURE_AFFICHE, 'Service demi-mesure : nous ajustons votre sarouel à vos mesures. 100% gratuit.')">
@@ -94,6 +103,7 @@
 
         <div class="product-divider"></div>
         <p class="product-desc" id="product-desc"></p>
+        <p class="product-desc-color" id="product-desc-color" hidden></p>
 
         <div class="product-sunnah">
             <p id="product-sunnah-note">✦ Longueur aux chevilles · Ample et couvrant · Sans logo ostentatoire · Conforme à la Sunnah du Prophète ﷺ</p>

@@ -117,6 +117,45 @@
     margin-bottom: 1rem;
 }
 
+/* Phrase propre au coloris sélectionné (Jubba) : prolonge la description commune
+   sans la répéter, d'où un ton un peu plus discret. */
+.product-desc-color {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.02rem;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    margin-top: -0.5rem;
+    margin-bottom: 1rem;
+}
+.product-desc-color[hidden] { display: none; }
+
+.product-longueurs { flex-wrap: wrap; }
+/* Bouton de longueur sur deux lignes : "Mi-long" seul ne dit pas où tombe
+   le vêtement, le repère est donc écrit sous le nom. */
+.longueur-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    line-height: 1.25;
+    /* le repère tient sur une ligne : plus large et plus haut qu'un bouton de taille */
+    width: auto;
+    min-width: 120px;
+    height: auto;
+    min-height: 48px;
+    padding: 0.55rem 0.7rem;
+}
+.longueur-btn-main { font-size: 0.78rem; }
+.longueur-btn-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--warm-gray);
+}
+.longueur-btn.selected .longueur-btn-sub { color: inherit; opacity: 0.75; }
+
 .product-taille-label {
     font-size: 0.67rem;
     letter-spacing: 0.2em;
