@@ -98,13 +98,15 @@ const productFamilies = [
         // le temps du chargement.
         longueurGuide: 'images/collection-waqar/video_longueur.mp4',
         longueurGuidePoster: 'images/demi-mesure/guide-longueurs-jubba.jpg',
+        // Pastilles : teintes légèrement éclaircies/saturées par rapport à la photo,
+        // sinon le noir et le bleu marine sont indistinguables à 28px.
         colors: [
-            { id: 'noire', label: 'Noir', hex: '#1A1A1A', descCouleur: "Un noir net et structuré, discret en toute circonstance.", images: ['images/collection-waqar/jubba_noir_1.jpeg', 'images/collection-waqar/jubba_noir_2.jpeg', 'images/collection-waqar/jubba_noir_3.jpeg', 'images/collection-waqar/jubba_noir_4.jpeg', 'images/collection-waqar/jubba_noir_5.jpeg'] },
-            { id: 'blanc-casse', label: 'Blanc cassé', hex: '#EDE7DA', descCouleur: "Une teinte douce et lumineuse — la clarté et le soin d'une tenue du vendredi.", images: ['images/collection-waqar/jubba_bc_1.jpeg', 'images/collection-waqar/jubba_bc_2.jpeg', 'images/collection-waqar/jubba_bc_3.jpeg', 'images/collection-waqar/jubba_bc_4.jpeg'] },
-            { id: 'marron-cafe', label: 'Marron café', hex: '#4A3328', descCouleur: "Une teinte profonde, sobre et chaleureuse.", images: ['images/collection-waqar/jubba_marron_1.jpeg', 'images/collection-waqar/jubba_marron_2.jpeg', 'images/collection-waqar/jubba_marron_3.jpeg', 'images/collection-waqar/jubba_marron_4.jpeg'] },
-            { id: 'gris', label: 'Gris', hex: '#8E8E8E', descCouleur: "Une teinte nuancée, facile à associer au quotidien.", images: ['images/collection-waqar/jubba_gris_1.jpeg', 'images/collection-waqar/jubba_gris_2.jpeg', 'images/collection-waqar/jubba_gris_3.jpeg', 'images/collection-waqar/jubba_gris_4.jpeg'] },
-            { id: 'bleu-marine', label: 'Bleu marine', hex: '#1E2639', descCouleur: "Un bleu profond, élégant et discret.", images: ['images/collection-waqar/jubba_bleu_1.jpeg', 'images/collection-waqar/jubba_bleu_2.jpeg', 'images/collection-waqar/jubba_bleu_3.jpeg', 'images/collection-waqar/jubba_bleu_4.jpeg'] },
-            { id: 'blanche', label: 'Blanc', hex: '#F0EDE8', descCouleur: "Un blanc franc et lumineux, pour les jours où la tenue se fait plus solennelle.", images: ['images/collection-waqar/jubba_blanc_1.jpeg', 'images/collection-waqar/jubba_blanc_2.jpeg'] }
+            { id: 'noire', label: 'Noir', hex: '#1C1C1C', descCouleur: "Un noir net et structuré, discret en toute circonstance.", images: ['images/collection-waqar/jubba_noir_1.jpeg', 'images/collection-waqar/jubba_noir_2.jpeg', 'images/collection-waqar/jubba_noir_3.jpeg', 'images/collection-waqar/jubba_noir_4.jpeg', 'images/collection-waqar/jubba_noir_5.jpeg'] },
+            { id: 'blanc-casse', label: 'Blanc cassé', hex: '#E6DFCE', descCouleur: "Une teinte douce et lumineuse — la clarté et le soin d'une tenue du vendredi.", images: ['images/collection-waqar/jubba_bc_1.jpeg', 'images/collection-waqar/jubba_bc_2.jpeg', 'images/collection-waqar/jubba_bc_3.jpeg', 'images/collection-waqar/jubba_bc_4.jpeg'] },
+            { id: 'marron-cafe', label: 'Marron café', hex: '#54392B', descCouleur: "Une teinte profonde, sobre et chaleureuse.", images: ['images/collection-waqar/jubba_marron_1.jpeg', 'images/collection-waqar/jubba_marron_2.jpeg', 'images/collection-waqar/jubba_marron_3.jpeg', 'images/collection-waqar/jubba_marron_4.jpeg'] },
+            { id: 'gris', label: 'Gris', hex: '#9A9894', descCouleur: "Une teinte nuancée, facile à associer au quotidien.", images: ['images/collection-waqar/jubba_gris_1.jpeg', 'images/collection-waqar/jubba_gris_2.jpeg', 'images/collection-waqar/jubba_gris_3.jpeg', 'images/collection-waqar/jubba_gris_4.jpeg'] },
+            { id: 'bleu-marine', label: 'Bleu marine', hex: '#26324F', descCouleur: "Un bleu profond, élégant et discret.", images: ['images/collection-waqar/jubba_bleu_1.jpeg', 'images/collection-waqar/jubba_bleu_2.jpeg', 'images/collection-waqar/jubba_bleu_3.jpeg', 'images/collection-waqar/jubba_bleu_4.jpeg'] },
+            { id: 'blanche', label: 'Blanc', hex: '#FAFAF8', descCouleur: "Un blanc franc et lumineux, pour les jours où la tenue se fait plus solennelle.", images: ['images/collection-waqar/jubba_blanc_1.jpeg', 'images/collection-waqar/jubba_blanc_2.jpeg'] }
         ]
     },
     {

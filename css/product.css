@@ -333,6 +333,13 @@
     display: block;
 }
 
+.product-coloris-current {
+    letter-spacing: 0.08em;
+    text-transform: none;
+    color: var(--warm-gray);
+}
+.product-coloris-current:not(:empty)::before { content: '· '; }
+
 .product-coloris {
     display: flex;
     flex-wrap: wrap;

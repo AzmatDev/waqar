@@ -57,6 +57,11 @@ function isLightColor(hex) {
 // Pastilles de couleur
 const colorisDiv = document.getElementById('product-coloris');
 function renderColorSwatches() {
+    // Le nom du coloris est écrit à côté du libellé : deux pastilles sombres
+    // (noir / bleu marine) ne se distinguent pas à l'œil à cette taille.
+    const currentLabel = document.getElementById('product-coloris-current');
+    if (currentLabel) currentLabel.textContent = currentColor.label;
+
     colorisDiv.innerHTML = '';
     family.colors.forEach(c => {
         const btn = document.createElement('button');
