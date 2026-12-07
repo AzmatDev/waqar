@@ -11,6 +11,47 @@
 html { scroll-behavior: smooth; }
 body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--black); font-weight: 300; overflow-x: hidden; }
 
+/* ===================== BANDEAU PROMO ===================== */
+/* Injecté par js/promo-bar.js quand un code promo actif porte un `banner`.
+   Fixé tout en haut ; la nav descend d'autant via body.has-promo. */
+:root { --promo-bar-h: 34px; }
+
+.promo-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 101;
+    height: var(--promo-bar-h);
+    display: flex; align-items: center;
+    background: var(--black); color: var(--white);
+    overflow: hidden;
+}
+.promo-bar-track {
+    display: flex;
+    width: max-content;
+    animation: promo-scroll 38s linear infinite;
+}
+.promo-bar-track span {
+    padding: 0 2.2rem;
+    font-size: 0.64rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+/* -50% = exactement une moitié de la piste : la boucle est invisible. */
+@keyframes promo-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+.promo-bar:hover .promo-bar-track { animation-play-state: paused; }
+
+body.has-promo nav { top: var(--promo-bar-h); }
+/* Sinon le héros dépasse d'un cran et la page scrolle pour rien. */
+body.has-promo .hero { min-height: calc(100vh - var(--promo-bar-h)); }
+
+@media (prefers-reduced-motion: reduce) {
+    .promo-bar-track { animation: none; width: 100%; justify-content: center; }
+    .promo-bar-track span:not(:first-child) { display: none; }
+}
+
 /* ===================== NAV ===================== */
 nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -186,6 +227,9 @@ nav ul a:hover { color: var(--gold); }
 .service-banner-star { color: var(--gold); }
 .service-banner-link { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 @media (max-width: 900px) {
+    :root { --promo-bar-h: 30px; }
+    .promo-bar-track span { padding: 0 1.4rem; letter-spacing: 0.16em; }
+
     .service-banner { width: 100%; border-radius: 12px; }
 }
 

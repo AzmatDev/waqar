@@ -10,8 +10,12 @@ const CART_STORAGE_KEY = 'waqar_cart';
 // ---------- Codes promo ----------
 // Remise sur le PRIX DES ARTICLES uniquement — jamais sur le supplément de
 // livraison (prixLivraison), qui reste dû en entier même avec un code appliqué.
+// `banner` (facultatif) : texte du bandeau défilant en haut de l'accueil
+// (js/promo-bar.js). Présent = le bandeau s'affiche, absent = pas de bandeau.
 const CART_PROMO_CODES = {
     // (aucun code actif actuellement)
+    // AKHI10: { discount: 0.10, label: '-10% sur les articles',
+    //           banner: '10% offerts avec le code AKHI10' }
 };
 
 // Codes ayant existé mais désormais expirés. Ils restent listés ici pour afficher
