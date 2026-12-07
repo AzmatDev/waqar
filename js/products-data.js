@@ -99,13 +99,13 @@ const productFamilies = [
         longueurGuide: 'images/collection-waqar/video_longueur.mp4',
         longueurGuidePoster: 'images/demi-mesure/guide-longueurs-jubba.jpg',
         // Pastilles : on reprend les codes déjà en usage dans le catalogue
-        // (#1A1A1A noir, #1B2A4A bleu marine…) plutôt que d'en inventer par produit.
+        // (#1A1A1A noir, #243C66 bleu marine…) plutôt que d'en inventer par produit.
         colors: [
             { id: 'noire', label: 'Noir', hex: '#1A1A1A', descCouleur: "Un noir net et structuré, discret en toute circonstance.", images: ['images/collection-waqar/jubba_noir_1.jpeg', 'images/collection-waqar/jubba_noir_2.jpeg', 'images/collection-waqar/jubba_noir_3.jpeg', 'images/collection-waqar/jubba_noir_4.jpeg', 'images/collection-waqar/jubba_noir_5.jpeg'] },
             { id: 'blanc-casse', label: 'Blanc cassé', hex: '#E9E4D8', descCouleur: "Une teinte douce et lumineuse — la clarté et le soin d'une tenue du vendredi.", images: ['images/collection-waqar/jubba_bc_1.jpeg', 'images/collection-waqar/jubba_bc_2.jpeg', 'images/collection-waqar/jubba_bc_3.jpeg', 'images/collection-waqar/jubba_bc_4.jpeg'] },
             { id: 'marron-cafe', label: 'Marron café', hex: '#3E2C20', descCouleur: "Une teinte profonde, sobre et chaleureuse.", images: ['images/collection-waqar/jubba_marron_1.jpeg', 'images/collection-waqar/jubba_marron_2.jpeg', 'images/collection-waqar/jubba_marron_3.jpeg', 'images/collection-waqar/jubba_marron_4.jpeg'] },
             { id: 'gris', label: 'Gris', hex: '#8C8C8C', descCouleur: "Une teinte nuancée, facile à associer au quotidien.", images: ['images/collection-waqar/jubba_gris_1.jpeg', 'images/collection-waqar/jubba_gris_2.jpeg', 'images/collection-waqar/jubba_gris_3.jpeg', 'images/collection-waqar/jubba_gris_4.jpeg'] },
-            { id: 'bleu-marine', label: 'Bleu marine', hex: '#1B2A4A', descCouleur: "Un bleu profond, élégant et discret.", images: ['images/collection-waqar/jubba_bleu_1.jpeg', 'images/collection-waqar/jubba_bleu_2.jpeg', 'images/collection-waqar/jubba_bleu_3.jpeg', 'images/collection-waqar/jubba_bleu_4.jpeg'] },
+            { id: 'bleu-marine', label: 'Bleu marine', hex: '#243C66', descCouleur: "Un bleu profond, élégant et discret.", images: ['images/collection-waqar/jubba_bleu_1.jpeg', 'images/collection-waqar/jubba_bleu_2.jpeg', 'images/collection-waqar/jubba_bleu_3.jpeg', 'images/collection-waqar/jubba_bleu_4.jpeg'] },
             { id: 'blanche', label: 'Blanc', hex: '#F3F0EA', descCouleur: "Un blanc franc et lumineux, pour les jours où la tenue se fait plus solennelle.", images: ['images/collection-waqar/jubba_blanc_1.jpeg', 'images/collection-waqar/jubba_blanc_2.jpeg'] }
         ]
     },
@@ -150,7 +150,7 @@ const productFamilies = [
             { id: 'kaki', label: 'Kaki', hex: '#6B6E4E', images: ['images/collection-istiqama/mizan/kaki-1.png', 'images/collection-istiqama/mizan/kaki-2.png', 'images/collection-istiqama/mizan/kaki-3.png', 'images/collection-istiqama/mizan/kaki-4.png'] },
             { id: 'noir-intense', label: 'Noir Intense', hex: '#1A1A1A', images: ['images/collection-istiqama/mizan/noir-1.png', 'images/collection-istiqama/mizan/noir-2.png', 'images/collection-istiqama/mizan/noir-3.png'] },
             { id: 'gris-chine', label: 'Gris chiné', hex: '#8C8C8C', images: ['images/collection-istiqama/mizan/gris-chine-1.png', 'images/collection-istiqama/mizan/gris-chine-2.png', 'images/collection-istiqama/mizan/gris-chine-3.png', 'images/collection-istiqama/mizan/gris-chine-4.png'] },
-            { id: 'bleu-marine', label: 'Bleu marine', hex: '#1B2A4A', images: ['images/collection-istiqama/mizan/bleu-marine-1.png', 'images/collection-istiqama/mizan/bleu-marine-2.png', 'images/collection-istiqama/mizan/bleu-marine-3.png', 'images/collection-istiqama/mizan/Bleu-marine-4.png'] },
+            { id: 'bleu-marine', label: 'Bleu marine', hex: '#243C66', images: ['images/collection-istiqama/mizan/bleu-marine-1.png', 'images/collection-istiqama/mizan/bleu-marine-2.png', 'images/collection-istiqama/mizan/bleu-marine-3.png', 'images/collection-istiqama/mizan/Bleu-marine-4.png'] },
             { id: 'marron-cafe', label: 'Marron café', hex: '#3E2C20', images: ['images/collection-istiqama/mizan/marron-1.jpeg', 'images/collection-istiqama/mizan/marron-2.jpeg', 'images/collection-istiqama/mizan/marron-3.jpeg', 'images/collection-istiqama/mizan/marron-4.jpeg'] }
         ]
     },
@@ -195,7 +195,7 @@ const productFamilies = [
             { id: 'kaki', label: 'Kaki', hex: '#6B6E4E', images: ['images/collection-istiqama/tawadu/kaki-1.jpeg', 'images/collection-istiqama/tawadu/kaki-2.jpeg', 'images/collection-istiqama/tawadu/kaki-3.jpeg', 'images/collection-istiqama/tawadu/kaki-4.jpeg'] },
             { id: 'noir-intense', label: 'Noir Intense', hex: '#1A1A1A', images: ['images/collection-istiqama/tawadu/noir-1.jpeg', 'images/collection-istiqama/tawadu/noir-2.jpeg', 'images/collection-istiqama/tawadu/noir-3.jpeg', 'images/collection-istiqama/tawadu/noir-4.jpeg'] },
             { id: 'gris-clair', label: 'Gris Clair', hex: '#C8C3BA', images: ['images/collection-istiqama/tawadu/gris-1.jpeg', 'images/collection-istiqama/tawadu/gris-2.jpeg', 'images/collection-istiqama/tawadu/gris-3.jpeg', 'images/collection-istiqama/tawadu/gris-4.jpeg'] },
-            { id: 'bleu-marine', label: 'Bleu Marine', hex: '#1B2A4A', images: ['images/collection-istiqama/tawadu/bleu-1.jpeg', 'images/collection-istiqama/tawadu/bleu-2.jpeg', 'images/collection-istiqama/tawadu/bleu-3.jpeg', 'images/collection-istiqama/tawadu/bleu-4.jpeg'] }
+            { id: 'bleu-marine', label: 'Bleu Marine', hex: '#243C66', images: ['images/collection-istiqama/tawadu/bleu-1.jpeg', 'images/collection-istiqama/tawadu/bleu-2.jpeg', 'images/collection-istiqama/tawadu/bleu-3.jpeg', 'images/collection-istiqama/tawadu/bleu-4.jpeg'] }
         ]
     },
     {
@@ -259,7 +259,7 @@ const productFamilies = [
             { id: 'blanc-casse', label: 'Blanc cassé', hex: '#E9E4D8', images: ['images/collection-nasim/chemise-shita/blanc_1.jpeg', 'images/collection-nasim/chemise-shita/blanc_2.jpeg', 'images/collection-nasim/chemise-shita/blanc_3.jpeg'] },
             { id: 'beige', label: 'Beige', hex: '#D9CDB8', images: ['images/collection-nasim/chemise-shita/beige_1.jpeg', 'images/collection-nasim/chemise-shita/beige_2.jpeg'] },
             { id: 'marron', label: 'Marron', hex: '#5A3A29', images: ['images/collection-nasim/chemise-shita/marron_1.jpeg', 'images/collection-nasim/chemise-shita/marron_2.jpeg'] },
-            { id: 'bleu-marine', label: 'Bleu marine', hex: '#1B2A4A', images: ['images/collection-nasim/chemise-shita/bleue_1.jpeg', 'images/collection-nasim/chemise-shita/bleue_2.jpeg'] }
+            { id: 'bleu-marine', label: 'Bleu marine', hex: '#243C66', images: ['images/collection-nasim/chemise-shita/bleue_1.jpeg', 'images/collection-nasim/chemise-shita/bleue_2.jpeg'] }
         ]
     },
     {
@@ -281,7 +281,7 @@ const productFamilies = [
             { id: 'gris', label: 'Gris', hex: '#6B6F7A', images: ['images/collection-nasim/chemise-talib/gris_1.jpeg'] },
             { id: 'noir', label: 'Noir', hex: '#1A1A1A', images: ['images/collection-nasim/chemise-talib/noir_1.jpeg'] },
             { id: 'marron', label: 'Marron', hex: '#5A3A29', images: ['images/collection-nasim/chemise-talib/marron_1.jpeg'] },
-            { id: 'bleu-marine', label: 'Bleu marine', hex: '#1B2A4A', images: ['images/collection-nasim/chemise-talib/bleu_1.jpeg'] }
+            { id: 'bleu-marine', label: 'Bleu marine', hex: '#243C66', images: ['images/collection-nasim/chemise-talib/bleu_1.jpeg'] }
         ]
     },
     {
@@ -303,7 +303,7 @@ const productFamilies = [
             { id: 'gris-anthracite', label: 'Gris Anthracite', hex: '#3A3A3A', images: ['images/wiqaya/gris-anthracite-1.jpeg'] },
             { id: 'blanc', label: 'Blanc', hex: '#E8E6E1', images: ['images/wiqaya/blanc-1.jpeg'] },
             { id: 'beige', label: 'Beige', hex: '#E4D9C4', images: ['images/wiqaya/beige-1.jpeg'] },
-            { id: 'bleu-marine', label: 'Bleu marine', hex: '#1B2A4A', images: ['images/wiqaya/bleu-marine-1.jpeg'] }
+            { id: 'bleu-marine', label: 'Bleu marine', hex: '#243C66', images: ['images/wiqaya/bleu-marine-1.jpeg'] }
         ]
     }
 ];
