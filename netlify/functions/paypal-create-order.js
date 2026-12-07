@@ -19,12 +19,12 @@ exports.handler = async (event) => {
     }
 
     try {
-        const { items, modeReception } = JSON.parse(event.body || '{}');
+        const { items, modeReception, promoCode } = JSON.parse(event.body || '{}');
         if (!Array.isArray(items) || items.length === 0) {
             return { statusCode: 400, headers: CORS_HEADERS, body: JSON.stringify({ error: 'Panier vide' }) };
         }
 
-        const { total } = computeOrderTotal(items, modeReception);
+        const { total } = computeOrderTotal(items, modeReception, promoCode);
         if (total <= 0) {
             return { statusCode: 400, headers: CORS_HEADERS, body: JSON.stringify({ error: 'Montant invalide' }) };
         }

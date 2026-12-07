@@ -8,17 +8,10 @@
 const CART_STORAGE_KEY = 'waqar_cart';
 
 // ---------- Codes promo ----------
+// Les codes eux-mêmes sont dans js/promo-codes.js (chargé avant ce fichier),
+// parce que le serveur en a besoin aussi pour recalculer le montant débité.
 // Remise sur le PRIX DES ARTICLES uniquement — jamais sur le supplément de
 // livraison (prixLivraison), qui reste dû en entier même avec un code appliqué.
-const CART_PROMO_CODES = {
-    // (aucun code actif actuellement)
-};
-
-// Codes ayant existé mais désormais expirés. Ils restent listés ici pour afficher
-// un message explicite ("ce code n'est plus disponible") au lieu de "Code invalide" :
-// les clients qui ont vu passer le code comprennent qu'il a expiré, pas qu'ils se
-// sont trompés en le tapant.
-const CART_PROMO_CODES_EXPIRES = ['AKHI10'];
 
 // Affiche du Service demi-mesure (ouverte par le ⓘ du panier et le bandeau de l'accueil)
 const DEMI_MESURE_AFFICHE = 'images/demi-mesure/service-demi-mesure.jpg';
@@ -29,13 +22,28 @@ function cartFormatEuro(n) {
     return n.toFixed(2).replace('.', ',') + ' €';
 }
 
+// Les ids des familles présentes dans le panier — ce qu'il faut pour trancher
+// une offre combinée (ex: JUBSA10, jubba + sarouel).
+function cartFamilyIds() {
+    return cartGet().map(item => item.familyId);
+}
+
+// Code à transmettre avec la commande : seulement s'il est encore valide ET
+// réellement honoré par le panier, pour que l'email ne mentionne jamais une
+// remise qui n'a pas été déduite du total.
+function cartPromoCodePourCommande() {
+    return (promoCodeValide(cartAppliedPromo) && promoConditionRemplie(cartAppliedPromo, cartFamilyIds()))
+        ? cartAppliedPromo
+        : '';
+}
+
 // Prix unitaire final d'un article : base (remisée si code promo actif),
 // + supplément livraison plein tarif si mode Livraison choisi et promo "2+
 // sarouels" non honorée. C'est la seule fonction qui calcule un prix facturé,
 // utilisée par cartRenderBody (estimation) et les 2 flux de soumission.
 function cartCalcUnitPrice(family, modeReception, livraisonOfferte) {
     const base = cartFormatPrice(family.prix);
-    const promoRate = (cartAppliedPromo && CART_PROMO_CODES[cartAppliedPromo]) ? CART_PROMO_CODES[cartAppliedPromo].discount : 0;
+    const promoRate = promoTauxArticle(cartAppliedPromo, family.id, cartFamilyIds());
     const baseApresPromo = base * (1 - promoRate);
     if (modeReception === 'Livraison' && family.prixLivraison && !livraisonOfferte) {
         const delta = cartFormatPrice(family.prixLivraison) - base;
@@ -50,12 +58,26 @@ function cartApplyPromo() {
     if (!input) return;
     const code = (input.value || '').trim().toUpperCase();
     if (!code) return;
-    if (CART_PROMO_CODES[code]) {
+
+    const promo = promoCodeValide(code);
+
+    if (promo && !promoConditionRemplie(code, cartFamilyIds())) {
+        // Le code existe mais le panier ne remplit pas sa condition (offre
+        // combinée) : on le dit, au lieu de laisser croire à une faute de frappe.
+        if (errorEl) {
+            errorEl.textContent = promo.offre.condition;
+            errorEl.style.display = '';
+        }
+        return;
+    }
+
+    if (promo) {
         cartAppliedPromo = code;
         if (typeof trackEvent === 'function') trackEvent('Code promo appliqué', { code });
         cartRenderBody();
     } else if (errorEl) {
-        errorEl.textContent = CART_PROMO_CODES_EXPIRES.includes(code)
+        // Code inconnu, ou connu mais dont la date de validité est passée.
+        errorEl.textContent = (CART_PROMO_CODES[code] || CART_PROMO_CODES_EXPIRES.includes(code))
             ? "Ce code n'est plus disponible."
             : 'Code invalide.';
         errorEl.style.display = '';
@@ -83,25 +105,25 @@ function cartSave(items) {
 }
 
 function cartLineKey(item) {
-    return [item.familyId, item.colorId, item.taille].join('|');
+    return [item.familyId, item.colorId, item.taille, item.longueur || ''].join('|');
 }
 
 // L'Ajustement Sunnah n'est plus choisi par article sur la fiche produit :
 // c'est une case globale à l'étape "Livraison" du panier (voir cartShowLivraison),
 // appliquée à tous les articles concernés au moment de la commande.
-function cartAddItem(familyId, colorId, taille) {
+function cartAddItem(familyId, colorId, taille, longueur) {
     const items = cartGet();
-    const key = cartLineKey({ familyId, colorId, taille });
+    const key = cartLineKey({ familyId, colorId, taille, longueur });
     const existing = items.find(i => cartLineKey(i) === key);
     if (existing) {
         existing.quantity += 1;
     } else {
-        items.push({ familyId, colorId, taille, quantity: 1 });
+        items.push({ familyId, colorId, taille, longueur: longueur || '', quantity: 1 });
     }
     cartSave(items);
 
     if (typeof trackEvent === 'function') {
-        trackEvent('Ajout panier', { produit: familyId, couleur: colorId, taille });
+        trackEvent('Ajout panier', { produit: familyId, couleur: colorId, taille, longueur: longueur || '' });
     }
 
     // Sur mobile, le panneau prend tout l'écran — on n'ouvre pas automatiquement
@@ -232,7 +254,7 @@ function cartRenderBody() {
             </div>
             <div class="cart-item-info">
                 <p class="cart-item-name">${family.name}${catLabel}</p>
-                <p class="cart-item-meta">${color.label} · Taille ${item.taille}</p>
+                <p class="cart-item-meta">${color.label} · Taille ${item.taille}${item.longueur ? ' · ' + item.longueur : ''}</p>
                 <p class="cart-item-price">${cartFormatEuro(unitPrice)}</p>
                 <div class="cart-item-qty">
                     <button type="button" onclick="cartChangeQuantity(${index}, -1)" aria-label="Diminuer">−</button>
@@ -248,8 +270,17 @@ function cartRenderBody() {
         ? `<p class="cart-offer-note">✦ Livraison offerte dès 2 sarouels — confirmé par email.</p>`
         : '';
 
-    const promoHtml = cartAppliedPromo && CART_PROMO_CODES[cartAppliedPromo] ? `
-        <p class="cart-promo-applied">✓ Code <strong>${cartAppliedPromo}</strong> appliqué — ${CART_PROMO_CODES[cartAppliedPromo].label} <button type="button" class="cart-promo-remove" onclick="cartRemovePromo()">Retirer</button></p>
+    // Le panier a pu changer depuis que le code a été saisi (article retiré) :
+    // si la condition de l'offre n'est plus remplie, on le dit au lieu
+    // d'afficher une remise qui n'est plus comptée dans le total.
+    const promoActif = promoCodeValide(cartAppliedPromo);
+    const promoHonore = promoActif && promoConditionRemplie(cartAppliedPromo, cartFamilyIds());
+
+    const promoHtml = promoActif ? `
+        <p class="cart-promo-applied">${promoHonore
+            ? `✓ Code <strong>${cartAppliedPromo}</strong> appliqué — ${promoActif.label}`
+            : `Code <strong>${cartAppliedPromo}</strong> non appliqué — ${promoActif.offre.condition}`
+        } <button type="button" class="cart-promo-remove" onclick="cartRemovePromo()">Retirer</button></p>
     ` : `
         <div class="cart-promo-form">
             <input type="text" id="cart-promo-input" class="form-control" placeholder="Code promo">
@@ -636,6 +667,7 @@ function cartRawItemsForServer() {
             familyId: item.familyId,
             colorId: item.colorId,
             taille: item.taille,
+            longueur: item.longueur || '',
             quantity: item.quantity,
             ajustementSunnah: resolved ? cartAjustementSunnahPourFamille(resolved.family) : false
         };
@@ -668,7 +700,7 @@ async function cartRenderPaypalButton() {
                 const response = await fetch('/api/paypal-create-order', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ items: cartRawItemsForServer(), modeReception })
+                    body: JSON.stringify({ items: cartRawItemsForServer(), modeReception, promoCode: cartPromoCodePourCommande() })
                 });
                 const data = await response.json();
                 if (!data.id) throw new Error(data.error || 'Erreur PayPal');
@@ -685,6 +717,7 @@ async function cartRenderPaypalButton() {
                         orderID: data.orderID,
                         items: cartRawItemsForServer(),
                         modeReception: payload.modeReception,
+                        promoCode: cartPromoCodePourCommande(),
                         nom: payload.nom,
                         email: payload.email,
                         tel: payload.tel,
@@ -776,6 +809,7 @@ async function cartSubmitOrder(e) {
             nom: `${family.name}${family.cat === 'enfant' ? ' Enfant' : ''}`,
             couleur: color.label,
             taille: item.taille,
+            longueur: item.longueur || '',
             quantite: item.quantity,
             ajustementSunnah: cartAjustementSunnahPourFamille(family),
             service: cartAjustementSunnahPourFamille(family) ? nomServiceAjustement(family) : '',
@@ -790,7 +824,7 @@ async function cartSubmitOrder(e) {
         poidsKg: poidsKgEl ? poidsKgEl.value : '',
         demiMesure: cartDemiMesure(),
         modeReception,
-        promoCode: cartAppliedPromo || ''
+        promoCode: cartPromoCodePourCommande()
     };
 
     try {
@@ -809,7 +843,7 @@ async function cartSubmitOrder(e) {
             cartAppliedPromo = null;
             cartUpdateBadge();
 
-            const waLines = items.map(i => `- ${i.nom} (${i.couleur}, taille ${i.taille}) x${i.quantite} — ${i.prixUnitaire}`).join('\n');
+            const waLines = items.map(i => `- ${i.nom} (${i.couleur}, taille ${i.taille}${i.longueur ? ', ' + i.longueur : ''}) x${i.quantite} — ${i.prixUnitaire}`).join('\n');
             const waMessage = `Bonjour, je viens de passer une commande sur le site WAQĀR :\n${waLines}\n\nNom : ${payload.nom}\nMerci de me recontacter pour finaliser ma commande.`;
             const waLink = `https://wa.me/33743773555?text=${encodeURIComponent(waMessage)}`;
 
@@ -898,6 +932,7 @@ async function cartSubmitPaypalMe() {
             nom: `${family.name}${family.cat === 'enfant' ? ' Enfant' : ''}`,
             couleur: color.label,
             taille: item.taille,
+            longueur: item.longueur || '',
             quantite: item.quantity,
             ajustementSunnah: cartAjustementSunnahPourFamille(family),
             service: cartAjustementSunnahPourFamille(family) ? nomServiceAjustement(family) : '',
@@ -914,7 +949,7 @@ async function cartSubmitPaypalMe() {
         poidsKg: poidsKgEl ? poidsKgEl.value : '',
         demiMesure: cartDemiMesure(),
         modeReception,
-        promoCode: cartAppliedPromo || '',
+        promoCode: cartPromoCodePourCommande(),
         paiement: { status: 'pending', methode: 'PayPal.Me', montant: montantStr }
     };
 
@@ -986,7 +1021,7 @@ document.addEventListener('click', (e) => {
 // Affiche une image en grand au centre de l'écran (ex. affiche du service
 // demi-mesure). Ici car cart.js est chargé sur toutes les pages.
 // Fermeture : ✕, clic à côté de l'image, ou touche Échap.
-function lightboxOpen(src, alt) {
+function lightboxOpen(src, alt, poster) {
     let box = document.getElementById('lightbox');
     if (!box) {
         box = document.createElement('div');
@@ -996,13 +1031,25 @@ function lightboxOpen(src, alt) {
         box.setAttribute('aria-modal', 'true');
         box.innerHTML = `
             <button type="button" class="lightbox-close" aria-label="Fermer">✕</button>
-            <img class="lightbox-img" alt="">`;
-        box.addEventListener('click', (e) => { if (e.target !== box.querySelector('.lightbox-img')) lightboxClose(); });
+            <img class="lightbox-img" alt="">
+            <video class="lightbox-img lightbox-video" muted loop playsinline controls style="display:none;"></video>`;
+        box.addEventListener('click', (e) => { if (!e.target.classList.contains('lightbox-img')) lightboxClose(); });
         document.body.appendChild(box);
     }
-    const img = box.querySelector('.lightbox-img');
-    img.src = src;
-    img.alt = alt || '';
+    const img = box.querySelector('.lightbox-img:not(.lightbox-video)');
+    const video = box.querySelector('.lightbox-video');
+    // Un guide peut être une vidéo (ex. les longueurs de la Jubba, filmées)
+    const isVideo = /\.(mp4|webm)(\?|$)/i.test(src);
+    if (video) {
+        video.style.display = isVideo ? '' : 'none';
+        if (isVideo) {
+            if (poster) video.poster = poster; else video.removeAttribute('poster');
+            video.src = src;
+            video.play().catch(() => {});
+        } else { video.pause(); video.removeAttribute('src'); }
+    }
+    img.style.display = isVideo ? 'none' : '';
+    if (!isVideo) { img.src = src; img.alt = alt || ''; }
     box.classList.add('open');
     document.body.style.overflow = 'hidden';
     box.querySelector('.lightbox-close').focus();
@@ -1011,6 +1058,8 @@ function lightboxOpen(src, alt) {
 function lightboxClose() {
     const box = document.getElementById('lightbox');
     if (!box || !box.classList.contains('open')) return;
+    const video = box.querySelector('.lightbox-video');
+    if (video) video.pause();
     box.classList.remove('open');
     // Le panier ouvert en dessous garde la page bloquée
     const drawer = document.getElementById('cart-drawer');

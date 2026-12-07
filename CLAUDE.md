@@ -7,7 +7,8 @@ finalisent par email/WhatsApp) pour une marque de vêtements homme/enfant confor
 
 - HTML/CSS/JS statique, pas de framework, pas de build.
 - `nodemailer` (seule dépendance npm) — utilisé pour l'envoi d'email de commande/contact,
-  probablement via une fonction serverless (vérifier `api/` ou équivalent si présent).
+  via les fonctions Netlify (`netlify/functions/`, appelées par `/api/*`, voir `netlify.toml`).
+  Hébergement : Netlify, domaine `waqar1447.com`.
 - Animations : GSAP (`js/animation.js`).
 
 ## Architecture des données produits (le plus important)
@@ -51,3 +52,11 @@ est prête plutôt que d'en ajouter une nouvelle.
 - Chaque produit a un thème/texte narratif spirituel cohérent avec la collection — ne pas
   inventer de description sans confirmer le ton avec l'utilisateur (prix, matière, tailles
   sont des décisions business, jamais à deviner).
+
+## SEO
+
+- `js/seo.js` met à jour titre, description, canonical, og et JSON-LD `Product` des pages
+  génériques `product.html` / `collection.html` à partir de `products-data.js`.
+- `sitemap.xml` et `netlify/edge-functions/seo-data.json` sont **générés** (`npm run sitemap`, aussi lancé par Netlify au build) : relancer après tout ajout de produit/collection et commiter.
+- `netlify/edge-functions/seo.js` injecte titre/og/canonical/JSON-LD dans le HTML de `product.html` et `collection.html` côté serveur, pour les aperçus de lien WhatsApp/Instagram (sans JS). Repli sur la page d'origine en cas d'erreur.
+- `robots.txt` pointe vers le sitemap.

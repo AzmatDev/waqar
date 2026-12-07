@@ -52,7 +52,7 @@ async function buildAndSendOrderEmails({ items, nom, email, tel, adresse, codepo
                 <tr>
                     <td style="padding:14px 20px;font-size:13px;border-bottom:1px solid #EDE8DF;">
                         <strong>${item.nom}</strong><br>
-                        <span style="color:#8C887F;font-size:12px;">${item.couleur} · Taille ${item.taille}${serviceLabel(item) ? ' · ' + serviceLabel(item) : ''}</span>
+                        <span style="color:#8C887F;font-size:12px;">${item.couleur} · Taille ${item.taille}${item.longueur ? ' · ' + escapeHtml(item.longueur) : ''}${serviceLabel(item) ? ' · ' + serviceLabel(item) : ''}</span>
                     </td>
                     <td style="padding:14px 20px;font-size:13px;border-bottom:1px solid #EDE8DF;text-align:center;">x${item.quantite}</td>
                     <td style="padding:14px 20px;font-size:13px;border-bottom:1px solid #EDE8DF;text-align:right;">${item.prixUnitaire}</td>

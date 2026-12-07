@@ -11,6 +11,59 @@
 html { scroll-behavior: smooth; }
 body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--black); font-weight: 300; overflow-x: hidden; }
 
+/* ===================== BANDEAU PROMO ===================== */
+/* Injecté par js/promo-bar.js quand un code promo actif porte un `banner`.
+   Fixé tout en haut ; la nav descend d'autant via body.has-promo. */
+:root { --promo-bar-h: 34px; }
+
+.promo-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 101;
+    height: var(--promo-bar-h);
+    display: flex; align-items: center;
+    background: var(--black); color: var(--white);
+    overflow: hidden;
+}
+.promo-bar-track {
+    display: flex;
+    width: max-content;
+    animation: promo-scroll 38s linear infinite;
+    /* Le défilement reste sur sa propre couche, repeinte d'avance : sans ça, le
+       texte qui arrive par la droite apparaît une fraction de seconde trop tard. */
+    will-change: transform;
+}
+.promo-bar-track span {
+    padding: 0 2.2rem;
+    font-size: 0.64rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+/* -50% = exactement une moitié de la piste : la boucle est invisible. */
+@keyframes promo-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+/* Pas de pause au survol : mettre l'animation en pause fait perdre au navigateur
+   le rendu de la partie hors écran, et le texte réapparaît par saccade à la
+   reprise. Le texte repasse en boucle, il n'y a rien à retenir à l'arrêt. */
+
+/* La nav descend de la hauteur du bandeau, et le contenu de la page suit —
+   une seule règle pour toutes les pages, quel que soit leur haut. */
+body.has-promo nav { top: var(--promo-bar-h); }
+body.has-promo { padding-top: var(--promo-bar-h); }
+/* Les blocs calés sur 100vh perdent la même hauteur : sinon la page scrolle
+   d'un cran pour rien. */
+body.has-promo .hero,
+body.has-promo #collection,
+body.has-promo .product-page,
+body.has-promo .collection-page { min-height: calc(100vh - var(--promo-bar-h)); }
+
+@media (prefers-reduced-motion: reduce) {
+    .promo-bar-track { animation: none; width: 100%; justify-content: center; }
+    .promo-bar-track span:not(:first-child) { display: none; }
+}
+
 /* ===================== NAV ===================== */
 nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -186,6 +239,9 @@ nav ul a:hover { color: var(--gold); }
 .service-banner-star { color: var(--gold); }
 .service-banner-link { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 @media (max-width: 900px) {
+    :root { --promo-bar-h: 30px; }
+    .promo-bar-track span { padding: 0 1.4rem; letter-spacing: 0.16em; }
+
     .service-banner { width: 100%; border-radius: 12px; }
 }
 

@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WAQĀR — Produit</title>
+    <meta name="description" content="Jubbas, sarouels et chemises conformes à la Sunnah, confectionnés avec soin. Découvrez les collections WAQĀR.">
+    <link rel="canonical" href="https://waqar1447.com/product.html">
 
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16.png?v=2">
@@ -70,7 +72,7 @@
         <p class="product-prix-main" id="product-prix-main"></p>
         <p class="product-offer-line" id="product-offer-line" style="display:none;"></p>
 
-        <span class="product-coloris-label">Coloris</span>
+        <span class="product-coloris-label">Coloris <span class="product-coloris-current" id="product-coloris-current"></span></span>
         <div class="product-coloris" id="product-coloris"></div>
 
         <div class="taille-label-row">
@@ -84,6 +86,15 @@
             <button class="taille-btn" onclick="selectTaille(this)">XL</button>
         </div>
         <p class="product-taille-info" id="product-taille-info" hidden></p>
+
+        <div id="longueur-block" hidden>
+            <div class="taille-label-row">
+                <span class="product-taille-label" style="margin-bottom:0;">Choisir une longueur</span>
+                <button type="button" class="size-guide-link" id="longueur-guide-link" onclick="openLongueurGuide()" style="display:none;">Guide des longueurs</button>
+            </div>
+            <div class="product-tailles product-longueurs" id="longueurs-container"></div>
+        </div>
+
         <p class="product-mannequin" id="product-mannequin" hidden></p>
         <button type="button" class="product-service-link" id="product-service-link" hidden
                 onclick="lightboxOpen(DEMI_MESURE_AFFICHE, 'Service demi-mesure : nous ajustons votre sarouel à vos mesures. 100% gratuit.')">
@@ -92,6 +103,7 @@
 
         <div class="product-divider"></div>
         <p class="product-desc" id="product-desc"></p>
+        <p class="product-desc-color" id="product-desc-color" hidden></p>
 
         <div class="product-sunnah">
             <p id="product-sunnah-note">✦ Longueur aux chevilles · Ample et couvrant · Sans logo ostentatoire · Conforme à la Sunnah du Prophète ﷺ</p>
@@ -209,7 +221,10 @@
 
 <script src="js/analytics.js"></script>
 <script src="js/products-data.js"></script>
+<script src="js/promo-codes.js"></script>
 <script src="js/cart.js"></script>
+<script src="js/promo-bar.js"></script>
+<script src="js/seo.js"></script>
 <script src="js/product.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
