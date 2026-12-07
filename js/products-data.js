@@ -98,15 +98,15 @@ const productFamilies = [
         // le temps du chargement.
         longueurGuide: 'images/collection-waqar/video_longueur.mp4',
         longueurGuidePoster: 'images/demi-mesure/guide-longueurs-jubba.jpg',
-        // Pastilles : teintes légèrement éclaircies/saturées par rapport à la photo,
-        // sinon le noir et le bleu marine sont indistinguables à 28px.
+        // Pastilles : on reprend les codes déjà en usage dans le catalogue
+        // (#1A1A1A noir, #1B2A4A bleu marine…) plutôt que d'en inventer par produit.
         colors: [
-            { id: 'noire', label: 'Noir', hex: '#1C1C1C', descCouleur: "Un noir net et structuré, discret en toute circonstance.", images: ['images/collection-waqar/jubba_noir_1.jpeg', 'images/collection-waqar/jubba_noir_2.jpeg', 'images/collection-waqar/jubba_noir_3.jpeg', 'images/collection-waqar/jubba_noir_4.jpeg', 'images/collection-waqar/jubba_noir_5.jpeg'] },
-            { id: 'blanc-casse', label: 'Blanc cassé', hex: '#E6DFCE', descCouleur: "Une teinte douce et lumineuse — la clarté et le soin d'une tenue du vendredi.", images: ['images/collection-waqar/jubba_bc_1.jpeg', 'images/collection-waqar/jubba_bc_2.jpeg', 'images/collection-waqar/jubba_bc_3.jpeg', 'images/collection-waqar/jubba_bc_4.jpeg'] },
-            { id: 'marron-cafe', label: 'Marron café', hex: '#54392B', descCouleur: "Une teinte profonde, sobre et chaleureuse.", images: ['images/collection-waqar/jubba_marron_1.jpeg', 'images/collection-waqar/jubba_marron_2.jpeg', 'images/collection-waqar/jubba_marron_3.jpeg', 'images/collection-waqar/jubba_marron_4.jpeg'] },
-            { id: 'gris', label: 'Gris', hex: '#9A9894', descCouleur: "Une teinte nuancée, facile à associer au quotidien.", images: ['images/collection-waqar/jubba_gris_1.jpeg', 'images/collection-waqar/jubba_gris_2.jpeg', 'images/collection-waqar/jubba_gris_3.jpeg', 'images/collection-waqar/jubba_gris_4.jpeg'] },
-            { id: 'bleu-marine', label: 'Bleu marine', hex: '#26324F', descCouleur: "Un bleu profond, élégant et discret.", images: ['images/collection-waqar/jubba_bleu_1.jpeg', 'images/collection-waqar/jubba_bleu_2.jpeg', 'images/collection-waqar/jubba_bleu_3.jpeg', 'images/collection-waqar/jubba_bleu_4.jpeg'] },
-            { id: 'blanche', label: 'Blanc', hex: '#FAFAF8', descCouleur: "Un blanc franc et lumineux, pour les jours où la tenue se fait plus solennelle.", images: ['images/collection-waqar/jubba_blanc_1.jpeg', 'images/collection-waqar/jubba_blanc_2.jpeg'] }
+            { id: 'noire', label: 'Noir', hex: '#1A1A1A', descCouleur: "Un noir net et structuré, discret en toute circonstance.", images: ['images/collection-waqar/jubba_noir_1.jpeg', 'images/collection-waqar/jubba_noir_2.jpeg', 'images/collection-waqar/jubba_noir_3.jpeg', 'images/collection-waqar/jubba_noir_4.jpeg', 'images/collection-waqar/jubba_noir_5.jpeg'] },
+            { id: 'blanc-casse', label: 'Blanc cassé', hex: '#E9E4D8', descCouleur: "Une teinte douce et lumineuse — la clarté et le soin d'une tenue du vendredi.", images: ['images/collection-waqar/jubba_bc_1.jpeg', 'images/collection-waqar/jubba_bc_2.jpeg', 'images/collection-waqar/jubba_bc_3.jpeg', 'images/collection-waqar/jubba_bc_4.jpeg'] },
+            { id: 'marron-cafe', label: 'Marron café', hex: '#3E2C20', descCouleur: "Une teinte profonde, sobre et chaleureuse.", images: ['images/collection-waqar/jubba_marron_1.jpeg', 'images/collection-waqar/jubba_marron_2.jpeg', 'images/collection-waqar/jubba_marron_3.jpeg', 'images/collection-waqar/jubba_marron_4.jpeg'] },
+            { id: 'gris', label: 'Gris', hex: '#8C8C8C', descCouleur: "Une teinte nuancée, facile à associer au quotidien.", images: ['images/collection-waqar/jubba_gris_1.jpeg', 'images/collection-waqar/jubba_gris_2.jpeg', 'images/collection-waqar/jubba_gris_3.jpeg', 'images/collection-waqar/jubba_gris_4.jpeg'] },
+            { id: 'bleu-marine', label: 'Bleu marine', hex: '#1B2A4A', descCouleur: "Un bleu profond, élégant et discret.", images: ['images/collection-waqar/jubba_bleu_1.jpeg', 'images/collection-waqar/jubba_bleu_2.jpeg', 'images/collection-waqar/jubba_bleu_3.jpeg', 'images/collection-waqar/jubba_bleu_4.jpeg'] },
+            { id: 'blanche', label: 'Blanc', hex: '#F3F0EA', descCouleur: "Un blanc franc et lumineux, pour les jours où la tenue se fait plus solennelle.", images: ['images/collection-waqar/jubba_blanc_1.jpeg', 'images/collection-waqar/jubba_blanc_2.jpeg'] }
         ]
     },
     {
@@ -255,11 +255,11 @@ const productFamilies = [
         ajustementSunnahTexte: "Sur demande, votre Chemise Shitā est ajustée sur la longueur des manches, conformément à la Sunnah. Seule la longueur des manches est concernée — la coupe générale ne change pas.",
         ajustementSunnahImage: 'images/collection-istiqama/sakina/guide-manches-chemise.png',
         colors: [
-            { id: 'noir-profond', label: 'Noir profond', hex: '#1C1C1C', images: ['images/collection-nasim/chemise-shita/noir_1.jpeg', 'images/collection-nasim/chemise-shita/noir_2.jpeg', 'images/collection-nasim/chemise-shita/noir_3.jpeg', 'images/collection-nasim/chemise-shita/noir_4.jpeg'] },
+            { id: 'noir-profond', label: 'Noir profond', hex: '#1A1A1A', images: ['images/collection-nasim/chemise-shita/noir_1.jpeg', 'images/collection-nasim/chemise-shita/noir_2.jpeg', 'images/collection-nasim/chemise-shita/noir_3.jpeg', 'images/collection-nasim/chemise-shita/noir_4.jpeg'] },
             { id: 'blanc-casse', label: 'Blanc cassé', hex: '#E9E4D8', images: ['images/collection-nasim/chemise-shita/blanc_1.jpeg', 'images/collection-nasim/chemise-shita/blanc_2.jpeg', 'images/collection-nasim/chemise-shita/blanc_3.jpeg'] },
             { id: 'beige', label: 'Beige', hex: '#D9CDB8', images: ['images/collection-nasim/chemise-shita/beige_1.jpeg', 'images/collection-nasim/chemise-shita/beige_2.jpeg'] },
             { id: 'marron', label: 'Marron', hex: '#5A3A29', images: ['images/collection-nasim/chemise-shita/marron_1.jpeg', 'images/collection-nasim/chemise-shita/marron_2.jpeg'] },
-            { id: 'bleu-marine', label: 'Bleu marine', hex: '#1F2A4A', images: ['images/collection-nasim/chemise-shita/bleue_1.jpeg', 'images/collection-nasim/chemise-shita/bleue_2.jpeg'] }
+            { id: 'bleu-marine', label: 'Bleu marine', hex: '#1B2A4A', images: ['images/collection-nasim/chemise-shita/bleue_1.jpeg', 'images/collection-nasim/chemise-shita/bleue_2.jpeg'] }
         ]
     },
     {
@@ -279,9 +279,9 @@ const productFamilies = [
         ajustementSunnahImage: 'images/collection-istiqama/sakina/guide-manches-chemise.png',
         colors: [
             { id: 'gris', label: 'Gris', hex: '#6B6F7A', images: ['images/collection-nasim/chemise-talib/gris_1.jpeg'] },
-            { id: 'noir', label: 'Noir', hex: '#1C1C1C', images: ['images/collection-nasim/chemise-talib/noir_1.jpeg'] },
+            { id: 'noir', label: 'Noir', hex: '#1A1A1A', images: ['images/collection-nasim/chemise-talib/noir_1.jpeg'] },
             { id: 'marron', label: 'Marron', hex: '#5A3A29', images: ['images/collection-nasim/chemise-talib/marron_1.jpeg'] },
-            { id: 'bleu-marine', label: 'Bleu marine', hex: '#1F2A4A', images: ['images/collection-nasim/chemise-talib/bleu_1.jpeg'] }
+            { id: 'bleu-marine', label: 'Bleu marine', hex: '#1B2A4A', images: ['images/collection-nasim/chemise-talib/bleu_1.jpeg'] }
         ]
     },
     {
