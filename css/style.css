@@ -166,7 +166,11 @@ nav ul a:hover { color: var(--gold); }
     scroll-padding: 0 3rem;
 }
 .collections-gallery::-webkit-scrollbar { display: none; }
-.collections-gallery .collection-card { flex: 0 0 calc((100% - 6rem - 4rem) / 3); scroll-snap-align: start; }
+/* Le 100% d'un flex-basis se calcule sur la zone de contenu, padding deja
+   retire : soustraire les 6rem de padding une seconde fois laissait 96px de
+   vide a droite, et les trois cartes paraissaient retrecies et decalees vers
+   la gauche. Ne restent a retirer que les deux gouttieres. */
+.collections-gallery .collection-card { flex: 0 0 calc((100% - 4rem) / 3); scroll-snap-align: start; }
 .carousel-btn {
     position: absolute; top: 40%; transform: translateY(-50%); z-index: 3;
     width: 2.6rem; height: 2.6rem; border-radius: 50%;
