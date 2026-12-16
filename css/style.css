@@ -201,6 +201,11 @@ nav ul a:hover { color: var(--gold); }
        lui aussi retablit le rognage. */
     transform: translateZ(0);
     contain: paint;
+    /* GSAP garde une transformation permanente sur l'image (parallax) : le
+       navigateur la met sur sa propre couche, qui peut echapper au rognage de
+       `overflow: hidden` et carrer les coins. `clip-path` est un rognage dur,
+       applique a tout le sous-arbre, couches comprises. */
+    clip-path: inset(0 round 8px);
 }
 .collection-card-badge {
     position: absolute;
@@ -273,6 +278,18 @@ nav ul a:hover { color: var(--gold); }
     .promo-bar-track span { padding: 0 1.4rem; letter-spacing: 0.16em; }
 
     .service-banner { width: 100%; border-radius: 12px; }
+}
+
+/* Fenetre basse (1080p avec barre des taches : ~730 px utiles) : en arrivant
+   par l'ancre, le bandeau "Service demi-mesure" tombait sous la ligne de
+   flottaison. On resserre le haut de section et l'ecart avant le bandeau. */
+@media (max-height: 820px) and (min-width: 901px) {
+    #collection .section-header { padding: 1.5rem 2rem 1rem; }
+    #collection .service-banner { margin-top: 1.5rem; }
+    /* Ce sont les visuels qui se raccourcissent, plutot que le bandeau qui
+       passe sous la ligne de flottaison. */
+    .collections-gallery .collection-card-img { aspect-ratio: auto; height: clamp(240px, 45vh, 375px); }
+    body.has-promo #collection { scroll-margin-top: calc(4rem + var(--promo-bar-h)); }
 }
 
 /* ===================== ACCESSOIRES ===================== */
