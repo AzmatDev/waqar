@@ -101,6 +101,7 @@ const productFamilies = [
         // Pastilles : on reprend les codes déjà en usage dans le catalogue
         // (#1A1A1A noir, #243C66 bleu marine…) plutôt que d'en inventer par produit.
         colors: [
+            { id: 'beige', label: 'Beige', hex: '#A9916F', descCouleur: "Un beige chaud et naturel, qui s'accorde aussi bien au clair qu'au foncé.", images: ['images/collection-waqar/jubba_beige_1.jpeg', 'images/collection-waqar/jubba_beige_2.jpeg', 'images/collection-waqar/jubba_beige_3.jpeg', 'images/collection-waqar/jubba_beige_4.jpeg'] },
             { id: 'noire', label: 'Noir', hex: '#1A1A1A', descCouleur: "Un noir net et structuré, discret en toute circonstance.", images: ['images/collection-waqar/jubba_noir_1.jpeg', 'images/collection-waqar/jubba_noir_2.jpeg', 'images/collection-waqar/jubba_noir_3.jpeg', 'images/collection-waqar/jubba_noir_4.jpeg', 'images/collection-waqar/jubba_noir_5.jpeg'] },
             { id: 'blanc-casse', label: 'Blanc cassé', hex: '#E9E4D8', descCouleur: "Une teinte douce et lumineuse — la clarté et le soin d'une tenue du vendredi.", images: ['images/collection-waqar/jubba_bc_1.jpeg', 'images/collection-waqar/jubba_bc_2.jpeg', 'images/collection-waqar/jubba_bc_3.jpeg', 'images/collection-waqar/jubba_bc_4.jpeg'] },
             { id: 'marron-cafe', label: 'Marron café', hex: '#3E2C20', descCouleur: "Une teinte profonde, sobre et chaleureuse.", images: ['images/collection-waqar/jubba_marron_1.jpeg', 'images/collection-waqar/jubba_marron_2.jpeg', 'images/collection-waqar/jubba_marron_3.jpeg', 'images/collection-waqar/jubba_marron_4.jpeg'] },
@@ -308,6 +309,15 @@ const productFamilies = [
     }
 ];
 
+// Message affiché sous les pastilles de coloris, sur toutes les familles sauf les
+// accessoires : le site ne montre qu'une partie des coloris disponibles, le reste
+// se demande en message privé.
+const messageAutresColoris = {
+    texte: "D'autres coloris existent, dévoilés petit à petit. Écrivez-nous pour les découvrir et composer votre ensemble.",
+    instagram: 'https://instagram.com/waqar_1447',
+    whatsapp: 'https://wa.me/33743773555'
+};
+
 // Nom du service d'ajustement d'une famille, affiché au client et dans l'email de
 // commande : les sarouels ("optionnel") proposent le Service demi-mesure (tour de
 // taille, longueur, ampleur) ; la Chemise Sakīna ("obligatoire") et la Chemise Shitā
@@ -322,5 +332,5 @@ function nomServiceAjustement(family) {
 // changer côté navigateur : `module` n'existe pas dans un <script> classique, donc
 // ce bloc est ignoré silencieusement sur le site.
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { collections, productFamilies, nomServiceAjustement };
+    module.exports = { collections, productFamilies, nomServiceAjustement, messageAutresColoris };
 }
