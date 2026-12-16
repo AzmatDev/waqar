@@ -101,15 +101,31 @@ nav ul a:hover { color: var(--gold); }
 }
 
 /* ===================== HERO ===================== */
-.hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 8rem 3rem 4rem; }
-.hero-text { max-width: 620px; text-align: center; }
-.bismillah { text-align: center; font-size: 2rem; display: block; color: var(--gold); margin-bottom: 1.5rem; }
-.hero-tag { font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 1.2rem; display: block; }
-.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 5.5vw, 4.5rem); font-weight: 300; line-height: 1.08; margin-bottom: 1rem; }
+/* Le heros doit tenir dans la fenetre REELLE : sur un ecran 1080p avec la barre
+   des taches et la barre d'adresse, il ne reste qu'environ 700 px de haut, et le
+   bouton passait sous la ligne de flottaison. Les espaces et le titre se
+   resserrent donc quand la fenetre est basse, sans rien changer sur grand ecran. */
+.hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: clamp(4.5rem, 13vh, 8rem) 3rem clamp(2rem, 6vh, 4rem); }
+.hero-text { max-width: 620px; text-align: center; --hero-gap: clamp(1rem, 3vh, 2rem); }
+.bismillah { text-align: center; font-size: clamp(1.45rem, 5vh, 2rem); display: block; color: var(--gold); margin-bottom: clamp(0.8rem, 2.4vh, 1.5rem); }
+.hero-tag { font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--warm-gray); margin-bottom: clamp(0.7rem, 2vh, 1.2rem); display: block; }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, min(5.5vw, 9vh), 4.5rem); font-weight: 300; line-height: 1.08; margin-bottom: clamp(0.6rem, 2vh, 1rem); }
 .hero-title em { font-style: italic; color: var(--gold); }
-.hero-devise { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: var(--warm-gray); margin: 0 auto 2rem; padding-left: 1rem; border-left: 2px solid var(--gold-light); max-width: 460px; text-align: left; }
-.hero-desc { font-size: 0.88rem; line-height: 1.9; color: var(--warm-gray); margin: 0 auto 2rem; max-width: 460px; }
-.hero-divider { width: 30px; height: 1px; background: var(--gold); margin: 0 auto 2rem; opacity: 0.5; }
+.hero-devise { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: var(--warm-gray); margin: 0 auto var(--hero-gap); padding-left: 1rem; border-left: 2px solid var(--gold-light); max-width: 460px; text-align: left; }
+.hero-desc { font-size: 0.88rem; line-height: 1.9; color: var(--warm-gray); margin: 0 auto var(--hero-gap); max-width: 460px; }
+.hero-divider { width: 30px; height: 1px; background: var(--gold); margin: 0 auto var(--hero-gap); opacity: 0.5; }
+/* Fenetre basse mais large (portable 1366x768, barre des taches comprise) :
+   le texte s'etale sur deux lignes au lieu de trois, ce qui rentre la hauteur
+   qui manquait encore. */
+@media (max-height: 760px) and (min-width: 900px) {
+    .hero-desc { max-width: 580px; }
+}
+/* Fenetre vraiment basse (1280x800 avec barre des taches, petits portables) :
+   on resserre encore les interlignes et le bas du heros. */
+@media (max-height: 620px) {
+    .hero { padding-bottom: 1.5rem; }
+    .hero-text { --hero-gap: clamp(0.8rem, 2.4vh, 2rem); }
+}
 
 .btn-primary { display: inline-block; padding: 0.9rem 2.5rem; background: var(--black); color: var(--white); font-family: 'Jost', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: background 0.25s; }
 .btn-primary:hover { background: var(--gold); }
