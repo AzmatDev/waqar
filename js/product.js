@@ -80,6 +80,20 @@ function renderColorSwatches() {
     });
 }
 
+// Le site ne montre qu'une partie des coloris : on le dit juste sous les
+// pastilles, là où le client se demande si c'est tout ce qui existe. Pas sur
+// les accessoires, qui sont, eux, montrés en entier.
+function renderColorisMore() {
+    const el = document.getElementById('product-coloris-more');
+    if (!el || typeof messageAutresColoris === 'undefined') return;
+    if (family.collection === 'accessoires') return;
+    el.innerHTML = `${messageAutresColoris.texte}
+        <a href="${messageAutresColoris.instagram}" target="_blank" rel="noopener">Instagram</a>
+        <span aria-hidden="true">·</span>
+        <a href="${messageAutresColoris.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>`;
+    el.hidden = false;
+}
+
 // Phrase propre au coloris affiché (ex. Jubba) — s'ajoute sous la description
 // commune et change à chaque changement de couleur. Absente = rien n'est affiché.
 function renderColorDesc() {
@@ -176,6 +190,7 @@ function goToImage(index) {
 }
 
 renderColorSwatches();
+renderColorisMore();
 renderGallery();
 renderColorDesc();
 
