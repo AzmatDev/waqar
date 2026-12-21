@@ -408,6 +408,24 @@
     margin-bottom: 0.8rem;
 }
 .cart-success-text { color: var(--warm-gray); font-size: 0.85rem; line-height: 1.7; }
+.cart-canal-note {
+    margin-top: 2rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    color: var(--warm-gray);
+    font-size: 0.76rem;
+    line-height: 1.7;
+}
+.cart-canal-note a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+}
+.cart-canal-note a:hover { opacity: 0.7; }
 
 .btn-whatsapp {
     display: block;

@@ -328,9 +328,17 @@ function nomServiceAjustement(family) {
     return '';
 }
 
+// Chaine WhatsApp de la marque : c'est la que les nouveautes sont annoncees en
+// premier. Centralisee ici pour que le lien ne soit ecrit qu'une seule fois,
+// comme messageAutresColoris.
+const canalWhatsapp = {
+    url: 'https://whatsapp.com/channel/0029Vb9Vgmw1SWt7OIBBOB2D',
+    nom: 'Waqār_1447'
+};
+
 // Rend ce fichier utilisable côté serveur (Vercel / Node, via require()) sans rien
 // changer côté navigateur : `module` n'existe pas dans un <script> classique, donc
 // ce bloc est ignoré silencieusement sur le site.
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { collections, productFamilies, nomServiceAjustement, messageAutresColoris };
+    module.exports = { collections, productFamilies, nomServiceAjustement, messageAutresColoris, canalWhatsapp };
 }
