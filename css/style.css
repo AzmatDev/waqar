@@ -52,6 +52,10 @@ body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--b
    une seule règle pour toutes les pages, quel que soit leur haut. */
 body.has-promo nav { top: var(--promo-bar-h); }
 body.has-promo { padding-top: var(--promo-bar-h); }
+/* Une ancre (#collection, #accessoires) doit s'arreter SOUS la nav, bandeau
+   compris : sinon le titre de la section se glisse derriere la navigation. */
+body.has-promo #collection,
+body.has-promo #accessoires { scroll-margin-top: calc(2.6rem + var(--promo-bar-h)); }
 /* Les blocs calés sur 100vh perdent la même hauteur : sinon la page scrolle
    d'un cran pour rien. */
 body.has-promo .hero,
@@ -101,15 +105,31 @@ nav ul a:hover { color: var(--gold); }
 }
 
 /* ===================== HERO ===================== */
-.hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 8rem 3rem 4rem; }
-.hero-text { max-width: 620px; text-align: center; }
-.bismillah { text-align: center; font-size: 2rem; display: block; color: var(--gold); margin-bottom: 1.5rem; }
-.hero-tag { font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 1.2rem; display: block; }
-.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 5.5vw, 4.5rem); font-weight: 300; line-height: 1.08; margin-bottom: 1rem; }
+/* Le heros doit tenir dans la fenetre REELLE : sur un ecran 1080p avec la barre
+   des taches et la barre d'adresse, il ne reste qu'environ 700 px de haut, et le
+   bouton passait sous la ligne de flottaison. Les espaces et le titre se
+   resserrent donc quand la fenetre est basse, sans rien changer sur grand ecran. */
+.hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: clamp(4.5rem, 13vh, 8rem) 3rem clamp(2rem, 6vh, 4rem); }
+.hero-text { max-width: 620px; text-align: center; --hero-gap: clamp(1rem, 3vh, 2rem); }
+.bismillah { text-align: center; font-size: clamp(1.45rem, 5vh, 2rem); display: block; color: var(--gold); margin-bottom: clamp(0.8rem, 2.4vh, 1.5rem); }
+.hero-tag { font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--warm-gray); margin-bottom: clamp(0.7rem, 2vh, 1.2rem); display: block; }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, min(5.5vw, 9vh), 4.5rem); font-weight: 300; line-height: 1.08; margin-bottom: clamp(0.6rem, 2vh, 1rem); }
 .hero-title em { font-style: italic; color: var(--gold); }
-.hero-devise { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: var(--warm-gray); margin: 0 auto 2rem; padding-left: 1rem; border-left: 2px solid var(--gold-light); max-width: 460px; text-align: left; }
-.hero-desc { font-size: 0.88rem; line-height: 1.9; color: var(--warm-gray); margin: 0 auto 2rem; max-width: 460px; }
-.hero-divider { width: 30px; height: 1px; background: var(--gold); margin: 0 auto 2rem; opacity: 0.5; }
+.hero-devise { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: var(--warm-gray); margin: 0 auto var(--hero-gap); padding-left: 1rem; border-left: 2px solid var(--gold-light); max-width: 460px; text-align: left; }
+.hero-desc { font-size: 0.88rem; line-height: 1.9; color: var(--warm-gray); margin: 0 auto var(--hero-gap); max-width: 460px; }
+.hero-divider { width: 30px; height: 1px; background: var(--gold); margin: 0 auto var(--hero-gap); opacity: 0.5; }
+/* Fenetre basse mais large (portable 1366x768, barre des taches comprise) :
+   le texte s'etale sur deux lignes au lieu de trois, ce qui rentre la hauteur
+   qui manquait encore. */
+@media (max-height: 760px) and (min-width: 900px) {
+    .hero-desc { max-width: 580px; }
+}
+/* Fenetre vraiment basse (1280x800 avec barre des taches, petits portables) :
+   on resserre encore les interlignes et le bas du heros. */
+@media (max-height: 620px) {
+    .hero { padding-bottom: 1.5rem; }
+    .hero-text { --hero-gap: clamp(0.8rem, 2.4vh, 2rem); }
+}
 
 .btn-primary { display: inline-block; padding: 0.9rem 2.5rem; background: var(--black); color: var(--white); font-family: 'Jost', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: background 0.25s; }
 .btn-primary:hover { background: var(--gold); }
@@ -122,7 +142,7 @@ nav ul a:hover { color: var(--gold); }
 
 /* ===================== COLLECTION ===================== */
 #collection {
-    scroll-margin-top: 1.8rem;
+    scroll-margin-top: 2.6rem;
     padding: 0 3rem 6rem;
     min-height: 100vh;
     display: flex;
@@ -146,7 +166,11 @@ nav ul a:hover { color: var(--gold); }
     scroll-padding: 0 3rem;
 }
 .collections-gallery::-webkit-scrollbar { display: none; }
-.collections-gallery .collection-card { flex: 0 0 calc((100% - 6rem - 4rem) / 3); scroll-snap-align: start; }
+/* Le 100% d'un flex-basis se calcule sur la zone de contenu, padding deja
+   retire : soustraire les 6rem de padding une seconde fois laissait 96px de
+   vide a droite, et les trois cartes paraissaient retrecies et decalees vers
+   la gauche. Ne restent a retirer que les deux gouttieres. */
+.collections-gallery .collection-card { flex: 0 0 calc((100% - 4rem) / 3); scroll-snap-align: start; }
 .carousel-btn {
     position: absolute; top: 40%; transform: translateY(-50%); z-index: 3;
     width: 2.6rem; height: 2.6rem; border-radius: 50%;
@@ -175,11 +199,22 @@ nav ul a:hover { color: var(--gold); }
     display: flex; align-items: center; justify-content: center;
     position: relative;
     border-radius: 8px;
+    /* La pastille "Nouveau" s'anime et l'image zoome au survol : Chrome les
+       promeut sur leur propre couche, qui echappe au rognage arrondi du
+       parent, et les coins du haut redevenaient carres. Promouvoir le parent
+       lui aussi retablit le rognage. */
+    transform: translateZ(0);
+    contain: paint;
+    /* GSAP garde une transformation permanente sur l'image (parallax) : le
+       navigateur la met sur sa propre couche, qui peut echapper au rognage de
+       `overflow: hidden` et carrer les coins. `clip-path` est un rognage dur,
+       applique a tout le sous-arbre, couches comprises. */
+    clip-path: inset(0 round 8px);
 }
 .collection-card-badge {
     position: absolute;
-    top: 1rem;
-    left: 1rem;
+    top: 1.4rem;
+    left: 1.4rem;
     z-index: 2;
     background: var(--gold);
     color: var(--white);
@@ -201,6 +236,10 @@ nav ul a:hover { color: var(--gold); }
     .collection-card-badge { animation: none; }
 }
 .collection-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s ease; }
+/* Ceinture et bretelles : si le navigateur laisse malgre tout l'image deborder
+   du rognage pendant le zoom, elle garde ses propres coins arrondis. Pas sur la
+   mosaique, dont les trois tuiles doivent rester a angle droit entre elles. */
+.collection-card-img:not(.collection-card-img--mosaic) img { border-radius: inherit; }
 .collection-card:hover .collection-card-img img { transform: scale(1.04); }
 
 /* Variante mosaïque : 1 grande pièce + 2 empilées, pour signaler une
@@ -245,9 +284,21 @@ nav ul a:hover { color: var(--gold); }
     .service-banner { width: 100%; border-radius: 12px; }
 }
 
+/* Fenetre basse (1080p avec barre des taches : ~730 px utiles) : en arrivant
+   par l'ancre, le bandeau "Service demi-mesure" tombait sous la ligne de
+   flottaison. On resserre le haut de section et l'ecart avant le bandeau. */
+@media (max-height: 820px) and (min-width: 901px) {
+    #collection .section-header { padding: 1.5rem 2rem 1rem; }
+    #collection .service-banner { margin-top: 1.5rem; }
+    /* Ce sont les visuels qui se raccourcissent, plutot que le bandeau qui
+       passe sous la ligne de flottaison. */
+    .collections-gallery .collection-card-img { aspect-ratio: auto; height: clamp(240px, 45vh, 375px); }
+    body.has-promo #collection { scroll-margin-top: calc(4rem + var(--promo-bar-h)); }
+}
+
 /* ===================== ACCESSOIRES ===================== */
 #accessoires {
-    scroll-margin-top: 1.8rem;
+    scroll-margin-top: 2.6rem;
     padding: 2rem 3rem 6rem;
 }
 #accessoires .section-header { padding: 3rem 2rem 1.5rem; }
@@ -422,6 +473,8 @@ footer .footer-devise { font-style: italic; color: var(--gold); margin-bottom: 1
 
     /* ACCESSOIRES */
     #accessoires { padding: 0 1.5rem 3rem; scroll-margin-top: 60px; }
+    body.has-promo #collection,
+    body.has-promo #accessoires { scroll-margin-top: calc(60px + var(--promo-bar-h)); }
     .accessories-gallery { grid-template-columns: 1fr; padding: 0 1.5rem; gap: 1.5rem; }
 
     /* CONTACT */

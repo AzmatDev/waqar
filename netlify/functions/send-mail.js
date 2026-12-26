@@ -1,4 +1,5 @@
 const nodemailer = require('nodemailer');
+const { canalWhatsapp } = require('../../js/products-data.js');
 
 const CORS_HEADERS = {
     'Access-Control-Allow-Origin': '*',
@@ -173,7 +174,15 @@ async function buildAndSendOrderEmails({ items, nom, email, tel, adresse, codepo
             </div>
 
             <p style="font-size:13px;font-style:italic;color:#B8956A;text-align:center;margin-bottom:30px;">« Porter la Sunnah avec dignité »</p>
-            <p style="font-size:11px;color:#8C887F;text-align:center;border-top:1px solid #EDE8DF;padding-top:20px;">WAQĀR · ١٤٤٧</p>
+
+            <!-- Invitation a suivre la chaine : chaque client recoit cet email et
+                 l'ouvre presque toujours, c'est le placement le plus rentable. -->
+            <div style="background:#F5F1EA;padding:22px 20px;text-align:center;margin-bottom:30px;">
+                <p style="font-size:13px;line-height:1.7;color:#5A5651;margin:0 0 14px;">Nos nouvelles pièces et nos nouveaux coloris sont annoncés en premier sur notre chaîne WhatsApp.</p>
+                <a href="${canalWhatsapp.url}" style="font-size:13px;color:#B8956A;text-decoration:none;border-bottom:1px solid #B8956A;padding-bottom:2px;">Être prévenu des nouveautés →</a>
+            </div>
+
+            <p style="font-size:11px;color:#8C887F;text-align:center;border-top:1px solid #EDE8DF;padding-top:20px;">WAQĀR · ١٤٤٧ · <a href="https://instagram.com/waqar_1447" style="color:#8C887F;text-decoration:none;">@waqar_1447</a></p>
         </div>
     `
     });

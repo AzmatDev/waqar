@@ -743,6 +743,7 @@ async function cartRenderPaypalButton() {
                         <div class="cart-success">
                             <p class="cart-success-title">Paiement confirmé ✦</p>
                             <p class="cart-success-text">Merci ${payload.nom} ! Votre paiement de ${result.montant} a bien été reçu.<br>Un email de confirmation vous a été envoyé.</p>
+                            ${cartCanalNote()}
                         </div>
                     `;
                 } else {
@@ -853,6 +854,7 @@ async function cartSubmitOrder(e) {
                     <p class="cart-success-text">Un email de confirmation vous a été envoyé.<br>Nous vous contacterons prochainement, incha'Allah.</p>
                     <a href="${waLink}" target="_blank" class="btn-whatsapp">Continuer sur WhatsApp →</a>
                     <p class="cart-total-note" style="margin-top:0.6rem;">Un message avec votre commande est déjà rédigé, il ne vous reste qu'à l'envoyer.</p>
+                    ${cartCanalNote()}
                 </div>
             `;
         } else {
@@ -863,6 +865,18 @@ async function cartSubmitOrder(e) {
         btn.textContent = 'Erreur — réessayez';
         btn.disabled = false;
     }
+}
+
+// Invitation a suivre la chaine WhatsApp, ajoutee a la fin de chaque ecran de
+// confirmation : c'est le moment ou le client est le plus dispose a s'abonner.
+// Discrete, pour ne pas concurrencer l'action principale de l'ecran.
+function cartCanalNote() {
+    if (typeof canalWhatsapp === 'undefined') return '';
+    return `
+        <p class="cart-canal-note">
+            Nos nouvelles pièces et nos nouveaux coloris sont annoncés en premier sur notre chaîne WhatsApp.
+            <a href="${canalWhatsapp.url}" target="_blank" rel="noopener">Être prévenu des nouveautés →</a>
+        </p>`;
 }
 
 // ---------- Paiement immédiat via PayPal.Me ----------
@@ -982,6 +996,7 @@ async function cartSubmitPaypalMe() {
                     </div>
                     <a href="${paypalMeLink}" target="_blank" class="btn-whatsapp" style="background:#0070BA;">Payer sur PayPal →</a>
                     <p class="cart-total-note" style="margin-top:0.6rem;">La page PayPal ne pré-remplit pas toujours le montant : collez-le (Ctrl+V ou appui long) dans le champ prévu, puis vérifiez qu'il indique bien ${montantStr}.</p>
+                    ${cartCanalNote()}
                 </div>
             `;
         } else {

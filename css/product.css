@@ -344,8 +344,26 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.8rem;
+    margin-bottom: 0.9rem;
+}
+
+/* Le catalogue en ligne ne montre qu'une partie des coloris : la note le dit
+   juste sous les pastilles, discrète, avec les deux façons de nous écrire. */
+.product-coloris-more {
+    font-size: 0.74rem;
+    line-height: 1.7;
+    color: var(--warm-gray);
+    max-width: 420px;
     margin-bottom: 2rem;
 }
+.product-coloris-more a {
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    white-space: nowrap;
+}
+.product-coloris-more a:hover { color: var(--black); }
+.product-coloris-more span { margin: 0 0.15rem; }
 
 .coloris-btn {
     width: 28px;
